@@ -3329,44 +3329,79 @@ let lastStyleName = "";
 </script>
 
 
+
+<style>
+/* MOCK v2 - kinetic redesign layer */
+.start-title{font-size:clamp(44px,13vw,64px)!important;letter-spacing:.04em;line-height:1.05}
+.start-title .ch{display:inline-block;transform-origin:50% 100%}
+.start-cta{position:relative;overflow:visible!important}
+.start-cta::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:1px solid rgba(198,161,91,.55);animation:ctaRing 2.2s ease-out infinite;pointer-events:none}
+@keyframes ctaRing{0%{transform:scale(.98);opacity:.9}100%{transform:scale(1.12);opacity:0}}
+.opt{transform-style:preserve-3d;will-change:transform}
+.q-heading .ch{display:inline-block}
+.res-hero{overflow:hidden}
+#mock-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(60% 45% at 80% 0%,rgba(142,166,204,.20),transparent 60%),
+ radial-gradient(50% 40% at 10% 100%,rgba(198,161,91,.16),transparent 60%)}
+</style>
+<div id="mock-bg"></div>
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 <script>
-/* MOCK motion layer (anime.js) - test only, not production */
+/* MOCK v2 kinetic layer */
 (function(){
-  if(!window.anime || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var E='cubicBezier(.22,1,.36,1)';
-  function reveal(scope, sel, dy){
-    var els=scope.querySelectorAll(sel); if(!els.length) return;
-    anime.remove(els);
-    anime({targets:els, opacity:[0,1], translateY:[dy||18,0], duration:640,
-      delay:anime.stagger(55), easing:E});
-  }
-  function onShow(id, fn){
-    var el=document.getElementById(id); if(!el) return;
-    var was=el.classList.contains('hidden');
-    new MutationObserver(function(){
-      var now=el.classList.contains('hidden');
-      if(was && !now) fn(el); was=now;
-    }).observe(el,{attributes:true,attributeFilter:['class']});
-  }
-  onShow('quiz-screen', function(el){ reveal(el,'.quiz-head, .quiz-q, .opt, .quiz-nav',16); });
-  onShow('result-screen', function(el){
-    reveal(el,'.res-hero, .res-verdict, .res-chips, .res-tabs, .res-pane',22);
-    var hero=el.querySelector('.res-hero img, .hero-img, img');
-    if(hero) anime({targets:hero, scale:[1.06,1], duration:1100, easing:E});
-    setTimeout(function(){ reveal(el,'.wax-card, .keep-card, .sub-card, .spray-strip',14); },350);
-  });
-  onShow('start-screen', function(el){ reveal(el,'.start-en, .start-title, .start-stage, .start-lead, .start-cta, .start-styles',18); });
-  document.addEventListener('pointerdown', function(e){
-    var b=e.target.closest('button, .opt, a'); if(!b) return;
-    anime({targets:b, scale:[1,.97], duration:110, easing:'easeOutQuad',
-      complete:function(){ anime({targets:b, scale:1, duration:260, easing:'easeOutElastic(1,.6)'}); }});
-  }, true);
-  // quiz option select pop
-  document.addEventListener('click', function(e){
-    var o=e.target.closest('.opt'); if(!o) return;
-    anime({targets:o, scale:[.97,1.015,1], duration:380, easing:E});
-  }, true);
+ if(!window.anime||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var E='cubicBezier(.16,1,.3,1)';
+ function split(el){if(!el||el.dataset.split)return;el.dataset.split=1;
+   el.innerHTML=[...el.textContent].map(c=>'<span class="ch">'+c+'</span>').join('');}
+ function kineticTitle(){
+   var t=document.querySelector('.start-title');split(t);
+   anime({targets:'.start-title .ch',translateY:[90,0],rotate:[10,0],opacity:[0,1],
+     duration:1000,delay:anime.stagger(70),easing:E});
+   anime({targets:'.start-stage img',translateY:function(el,i){return i%2?[-10,10]:[10,-10]},
+     rotate:function(el,i){return i%2?[-2,2]:[2,-2]},duration:2600,direction:'alternate',
+     loop:true,easing:'easeInOutSine',delay:anime.stagger(180)});
+   anime({targets:'#mock-bg',opacity:[.4,1],scale:[1.15,1],duration:2400,easing:E});
+ }
+ function quizIn(){
+   var h=document.querySelector('.q-heading');split(h);
+   anime({targets:'.q-heading .ch',translateY:[34,0],opacity:[0,1],duration:650,
+     delay:anime.stagger(26),easing:E});
+   anime({targets:'#quiz-screen .opt',opacity:[0,1],translateY:[56,0],rotateX:[-38,0],
+     scale:[.92,1],duration:760,delay:anime.stagger(85,{start:120}),easing:E});
+   anime({targets:'#segments > *',scaleX:[0,1],duration:600,delay:anime.stagger(70),easing:E});
+ }
+ function resultIn(){
+   anime({targets:'#result-screen .res-hero',clipPath:['inset(0 0 100% 0)','inset(0 0 0% 0)'],
+     duration:1050,easing:E});
+   var img=document.querySelector('#result-screen .res-hero img');
+   if(img)anime({targets:img,scale:[1.25,1],duration:1600,easing:E});
+   anime({targets:'#result-screen .res-verdict, #result-screen .res-chips, #result-screen .res-tabs',
+     opacity:[0,1],translateY:[40,0],duration:800,delay:anime.stagger(130,{start:380}),easing:E});
+   setTimeout(function(){
+     anime({targets:'#result-screen .wax-card, #result-screen .spray-strip',opacity:[0,1],
+       translateX:[-46,0],rotate:[-1.5,0],duration:700,delay:anime.stagger(110),easing:E});
+   },650);
+ }
+ function onShow(id,fn){var el=document.getElementById(id);if(!el)return;
+   var was=el.classList.contains('hidden');
+   new MutationObserver(function(){var now=el.classList.contains('hidden');
+     if(was&&!now)setTimeout(fn,30);was=now;}).observe(el,{attributes:true,attributeFilter:['class']});}
+ onShow('start-screen',kineticTitle);
+ onShow('quiz-screen',quizIn);
+ onShow('result-screen',resultIn);
+ // quiz question changes within screen
+ var qh=document.querySelector('.q-heading');
+ if(qh)new MutationObserver(function(){if(!document.getElementById('quiz-screen').classList.contains('hidden'))quizIn();})
+   .observe(qh,{childList:true,characterData:true,subtree:true});
+ document.addEventListener('pointerdown',function(e){
+   var b=e.target.closest('button,.opt,a');if(!b)return;
+   anime({targets:b,scale:[1,.94],duration:100,easing:'easeOutQuad',
+     complete:function(){anime({targets:b,scale:1,duration:420,easing:'easeOutElastic(1,.45)'});}});
+ },true);
+ // intro done -> kinetic title
+ var ss=document.getElementById('start-screen');
+ if(ss)new MutationObserver(function(){if(ss.classList.contains('in'))kineticTitle();})
+   .observe(ss,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body>
