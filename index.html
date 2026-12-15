@@ -700,7 +700,7 @@
 
     .spec-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       border: 1px solid var(--w-line);
       border-radius: var(--r-card);
       background: var(--glass);
@@ -831,20 +831,8 @@
       padding: 0; border: none; background: #02050E; cursor: pointer; display: block;
     }
     .yt-facade img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .yt-play {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      width: 64px; height: 64px; border-radius: var(--r-pill);
-      background: rgba(10, 20, 48, .76); color: var(--white);
-      border: 1px solid rgba(255, 255, 255, .52);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px; padding-left: 4px;
-      box-shadow: var(--shadow-navy-sm);
-      transition: background-color .22s var(--ease), border-color .22s var(--ease), transform .18s var(--ease);
-    }
     @media (hover: hover) {
-      .yt-facade:hover .yt-play { background: var(--cobalt); border-color: var(--white); transform: translate(-50%, -50%) scale(1.04); }
     }
-    .yt-facade:active .yt-play { transform: translate(-50%, -50%) scale(0.96); }
 
     .ed-body {
       padding: 40px 0 56px;
@@ -2107,7 +2095,7 @@
         </div>
       </div>
 
-      <!-- ビジュアル切替ステージ（動画／作り方／処方） -->
+      <!-- ビジュアル切替ステージ（動画／処方） -->
       <p class="pr-note res-hero-pr">
         <span class="pr-badge">PR</span>
         <span>この結果ページには、SAIGEN SERIES および KANTAN series の製品紹介が含まれます。</span>
@@ -2115,23 +2103,16 @@
       <div class="visual-stage">
         <div class="visual-tabs" role="tablist">
           <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="pane-video" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">動画で選ぶ</span></button>
-          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-diagram" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">基本の<wbr>作り方</span></button>
-          <button id="tab-recipe" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-recipe" onclick="switchVisualTab('recipe')"><span class="v-tab-no mono">03</span><span class="v-tab-label">処方</span></button>
+          <button id="tab-recipe" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-recipe" onclick="switchVisualTab('recipe')"><span class="v-tab-no mono">02</span><span class="v-tab-label">処方</span></button>
         </div>
 
         <p id="video-hero-caption" class="video-hero-caption"><strong>好きなスタイリングを選んで再現しよう</strong>　みかみ本人の実演動画です。気になる仕上がりを選んで、細かなアイロンの動きを確認できます。</p>
 
-        <!-- タブ2: 作り方（進め方＋手順） -->
-        <div id="pane-diagram" class="blueprint-pane hidden" role="tabpanel" aria-labelledby="tab-diagram">
-          <div class="flow-chips" aria-label="進め方"><span>下地</span><i>→</i><span>完全に乾かす</span><i>→</i><span>アイロン</span><i>→</i><span>仕上げ</span></div>
-          <ul id="res-motion-steps" class="motion-steps"></ul>
-        </div>
 
         <!-- タブ1: YouTube実演プレビュー -->
         <div id="pane-video" class="photo-pane" role="tabpanel" aria-labelledby="tab-video">
           <button id="yt-facade" class="yt-facade" onclick="playVideo()" aria-label="完成形の実演動画を再生する">
             <img id="yt-thumb" alt="完成形イメージ">
-            <span class="yt-play">▶︎</span>
           </button>
           <iframe id="yt-iframe" class="hidden" title="解説動画（YouTube）" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           <p class="video-list-head">この髪型の動画から選ぶ</p>
@@ -2929,7 +2910,7 @@ let lastStyleName = "";
 
     const stepBaseName = personal? ((answers.damage.value!== "none" || answers.curl.value === "strong")? baseProducts.saracare.name: baseProducts.saratsuya.name): "下地アイテム（オイルまたはミルク）";
     const stepsList = document.getElementById("res-motion-steps");
-    stepsList.innerHTML = res.steps.map((st, i) => `
+    if (stepsList) stepsList.innerHTML = res.steps.map((st, i) => `
       <li><span class="step-idx mono">0${i + 1}</span><span>${st.replaceAll("{base}", stepBaseName).replaceAll("{main}", res.mainWax.name)}</span></li>
     `).join("");
 
@@ -3133,7 +3114,7 @@ let lastStyleName = "";
   }
 
   function switchVisualTab(mode) {
-    const modes = ["video", "diagram", "recipe"];
+    const modes = ["video", "recipe"];
     modes.forEach(m => {
       const tab = document.getElementById("tab-" + m);
       const pane = document.getElementById("pane-" + m);
@@ -3270,7 +3251,7 @@ let lastStyleName = "";
   document.querySelector(".visual-tabs").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
-    const order = ["video", "diagram", "recipe"];
+    const order = ["video", "recipe"];
     const cur = order.findIndex(m => document.getElementById("tab-" + m).getAttribute("aria-selected") === "true");
     const nxt = (cur + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length;
     switchVisualTab(order[nxt]);
@@ -3516,7 +3497,9 @@ let lastStyleName = "";
 <script>
 /* MOCK v2 kinetic layer */
 (function(){
- if(!window.anime||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!window.anime&&!REDUCED)return;
+ if(REDUCED||!window.anime){window.anime=function(){};anime.stagger=function(){return 0};}
  var E='cubicBezier(.16,1,.3,1)';
  function split(el){if(!el||el.dataset.split)return;el.dataset.split=1;
    el.innerHTML=[...el.textContent].map(c=>'<span class="ch">'+c+'</span>').join('');}
@@ -3530,12 +3513,29 @@ let lastStyleName = "";
    anime({targets:'#mock-bg',opacity:[.4,1],scale:[1.15,1],duration:2400,easing:E});
  }
  function quizIn(){
-   var h=document.querySelector('.q-heading');split(h);
-   anime({targets:'.q-heading .ch',translateY:[34,0],opacity:[0,1],duration:650,
-     delay:anime.stagger(26),easing:E});
-   anime({targets:'#quiz-screen .opt',opacity:[0,1],translateY:[56,0],rotateX:[-38,0],
-     scale:[.92,1],duration:760,delay:anime.stagger(85,{start:120}),easing:E});
-   anime({targets:'#segments > *',scaleX:[0,1],duration:600,delay:anime.stagger(70),easing:E});
+   var scr=document.getElementById('quiz-screen');
+   var step=parseInt((document.getElementById('step-counter').textContent.match(/\d+/)||[1])[0],10);
+   var palettes=[[198,161,91],[142,166,204],[232,196,124],[110,140,200],[214,178,110],[160,180,220],[240,210,150]];
+   var pal=palettes[(step-1)%palettes.length];
+   scr.style.setProperty('--qa',pal.join(','));
+   scr.style.setProperty('--qb',palettes[step%palettes.length].join(','));
+   scr.dataset.ghost='0'+step;
+   var h=document.querySelector('.q-heading');
+   if(!REDUCED){h.setAttribute('aria-label',h.textContent);
+   h.innerHTML=[...h.textContent].map(c=>'<span class="ch" aria-hidden="true">'+(c===' '?'&nbsp;':c)+'</span>').join('');}
+   anime({targets:'#quiz-screen .q-heading .ch',translateY:[46,0],rotate:[9,0],opacity:[0,1],
+     duration:620,delay:anime.stagger(24),easing:E});
+   var cards=document.querySelectorAll('#quiz-screen .opt-card');
+   cards.forEach(function(c,i){c.dataset.tilt=(i%2?0.95:-1.15);});
+   anime({targets:cards,opacity:[0,1],
+     translateX:function(el,i){return i%2?[90,0]:[-90,0]},
+     rotateX:[-52,0],
+     rotate:function(el){return [parseFloat(el.dataset.tilt)*3.2,parseFloat(el.dataset.tilt)]},
+     duration:640,delay:anime.stagger(80,{start:110}),easing:E,
+     complete:function(){cards.forEach(function(c){c.style.transform='';c.style.opacity='';});}});
+   anime({targets:'#segments > *',scaleX:[0,1],skewX:[-24,-24],duration:520,delay:anime.stagger(55),easing:E,complete:function(){document.querySelectorAll('#segments > *').forEach(function(x){x.style.transform='';});}});
+   var list=document.getElementById('q-options');list.classList.remove('answered');
+   cards.forEach(function(c){c.addEventListener('click',function(){if(window.anime&&anime.remove)anime.remove(cards);cards.forEach(function(x){x.style.opacity='';x.style.transform='';});list.classList.add('answered');},{once:true});});
  }
  function resultIn(){
    anime({targets:'#result-screen .res-hero',clipPath:['inset(0 0 100% 0)','inset(0 0 0% 0)'],
@@ -3558,10 +3558,13 @@ let lastStyleName = "";
  onShow('result-screen',resultIn);
  // quiz question changes within screen
  var qh=document.querySelector('.q-heading');
- if(qh)new MutationObserver(function(){if(!document.getElementById('quiz-screen').classList.contains('hidden'))quizIn();})
-   .observe(qh,{childList:true,characterData:true,subtree:true});
+ if(qh){var qhObs=new MutationObserver(function(){
+   if(document.getElementById('quiz-screen').classList.contains('hidden'))return;
+   if(qh.querySelector('.ch'))return; // own split: ignore
+   quizIn();});
+   qhObs.observe(qh,{childList:true,characterData:true,subtree:true});}
  document.addEventListener('pointerdown',function(e){
-   var b=e.target.closest('button,.opt,a');if(!b)return;
+   var b=e.target.closest('button,.opt,a');if(!b||b.classList.contains('opt-card'))return;
    anime({targets:b,scale:[1,.94],duration:100,easing:'easeOutQuad',
      complete:function(){anime({targets:b,scale:1,duration:420,easing:'easeOutElastic(1,.45)'});}});
  },true);
@@ -3571,5 +3574,93 @@ let lastStyleName = "";
    .observe(ss,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+
+<style>
+/* MOCK v3 - quiz overhaul: per-question stage, ghost numeral, tilted 3D cards */
+#quiz-screen{--qa:198,161,91;--qb:142,166,204;overflow:visible}
+#quiz-screen::before{content:attr(data-ghost);position:absolute;top:-38px;right:-14px;z-index:-1;
+ font-family:var(--f-display);font-size:clamp(180px,52vw,260px);font-weight:200;line-height:1;
+ color:transparent;-webkit-text-stroke:1.5px rgba(var(--qa),.34);pointer-events:none;
+ transition:opacity .4s}
+#quiz-screen::after{content:"";position:absolute;inset:-70px -30vw;z-index:-2;pointer-events:none;
+ background:
+  radial-gradient(55% 38% at 85% 4%,rgba(var(--qa),.30),transparent 62%),
+  radial-gradient(60% 45% at 0% 55%,rgba(var(--qb),.26),transparent 65%),
+  repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.028) 46px 47px);
+ animation:quizAurora 7s ease-in-out infinite alternate}
+@keyframes quizAurora{from{transform:translateY(-14px) scale(1)}to{transform:translateY(16px) scale(1.06)}}
+#quiz-screen .quiz-meta{align-items:flex-end}
+#quiz-screen .q-num-tag{background:none;color:rgb(var(--qa));font-family:var(--f-display);
+ font-size:52px;font-weight:200;letter-spacing:.02em;padding:0;line-height:.9}
+#quiz-screen .q-total{font-size:15px;padding-bottom:6px}
+#quiz-screen .q-category{writing-mode:vertical-rl;position:absolute;right:-6px;top:150px;
+ font-size:10px;letter-spacing:.42em;color:rgba(var(--qb),.75)}
+#quiz-screen .step-segments{gap:6px;margin-top:16px}
+#quiz-screen .seg{height:6px;transform:skewX(-24deg);background:rgba(255,255,255,.12)}
+#quiz-screen .seg.done{background:rgba(var(--qa),.55);opacity:1}
+#quiz-screen .seg.active{background:rgb(var(--qa));opacity:1;box-shadow:0 0 14px rgba(var(--qa),.85);
+ animation:segPulse 1s ease-in-out infinite alternate}
+@keyframes segPulse{from{filter:brightness(.85)}to{filter:brightness(1.35)}}
+#quiz-screen .quiz-body{padding-top:30px}
+#quiz-screen .q-heading{font-size:clamp(30px,8.6vw,40px);font-weight:300;line-height:1.42;
+ letter-spacing:.03em;margin-bottom:30px;max-width:92%}
+#quiz-screen .q-heading .ch{display:inline-block;transform-origin:50% 110%}
+#quiz-screen .opt-list{gap:16px;perspective:900px}
+#quiz-screen .opt-card{border-radius:4px;border:1px solid rgba(var(--qb),.34);
+ background:linear-gradient(120deg,rgba(var(--qb),.16),rgba(8,10,18,.92) 58%);
+ box-shadow:0 18px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);
+ will-change:transform,opacity}
+#quiz-screen .opt-list:not(.grid-2) .opt-card{min-height:92px;padding:18px 20px 18px 18px}
+#quiz-screen .opt-card:nth-child(odd){transform:rotate(-1.15deg);margin-right:14px}
+#quiz-screen .opt-card:nth-child(even){transform:rotate(.95deg);margin-left:14px}
+#quiz-screen .grid-2 .opt-card:nth-child(odd){margin-right:0}
+#quiz-screen .grid-2 .opt-card:nth-child(even){margin-left:0}
+#quiz-screen .opt-num{font-family:var(--f-display);font-size:30px!important;font-weight:200;
+ color:rgba(var(--qa),.9)!important;border-right:none!important}
+#quiz-screen .opt-title{font-size:17px}
+#quiz-screen .opt-desc{font-size:12.5px}
+#quiz-screen .opt-card.selected{background:linear-gradient(115deg,#f3dfae,rgb(var(--qa)) 55%,#a97f3d);
+ border-color:rgb(var(--qa));transform:rotate(0) scale(1.035)!important;
+ box-shadow:0 22px 44px rgba(var(--qa),.38);z-index:3}
+#quiz-screen .opt-card.selected .opt-title{color:#191307}
+#quiz-screen .opt-card.selected .opt-desc{color:rgba(25,19,7,.72)}
+#quiz-screen .opt-card.selected .opt-num{color:#191307!important}
+#quiz-screen .opt-list.answered .opt-card:not(.selected){opacity:.34;filter:saturate(.4)}
+#quiz-screen .q-back-btn{margin-top:26px}
+@media (prefers-reduced-motion: reduce){
+ #quiz-screen::after,#quiz-screen .seg.active{animation:none}
+ #quiz-screen .opt-card{transform:none!important}
+}
+</style>
+
+<style>
+/* MOCK v3.1 - agy review fixes */
+#quiz-screen .q-num-tag{font-size:clamp(30px,9vw,44px)}
+#quiz-screen .quiz-step-group{align-items:baseline}
+#quiz-screen::before{-webkit-text-stroke:1.5px rgba(var(--qa),.20)}
+#quiz-screen::after{inset:-40px -12vw}
+#quiz-screen .opt-list:not(.grid-2) .opt-card{width:calc(100% - 14px);grid-template-columns:48px 1fr 28px}
+#quiz-screen .opt-list:not(.grid-2) .opt-num{padding-right:0}
+#quiz-screen .opt-card.selected{background:linear-gradient(115deg,#fbe7a6,#d7b062 55%,#b58f49)}
+#quiz-screen .opt-card.selected .opt-desc{color:#241c0a}
+#quiz-screen .opt-card::before{display:none}
+#quiz-screen .opt-card:not(.selected):hover{border-color:rgba(var(--qa),.8);box-shadow:0 20px 38px rgba(0,0,0,.55),0 0 0 1px rgba(var(--qa),.35)}
+@media (max-width:480px){
+ #quiz-screen{margin-top:30px}
+ #quiz-screen .q-category{writing-mode:horizontal-tb;position:static;letter-spacing:.22em}
+ #quiz-screen .quiz-body{padding-top:20px}
+ #quiz-screen .q-heading{font-size:clamp(26px,7.6vw,34px);margin-bottom:22px}
+ #quiz-screen .opt-list:not(.grid-2) .opt-card{width:calc(100% - 8px);grid-template-columns:38px 1fr 26px;padding:15px 14px}
+ #quiz-screen .opt-card:nth-child(odd){margin-right:8px}
+ #quiz-screen .opt-card:nth-child(even){margin-left:8px}
+ #quiz-screen .opt-num{font-size:24px!important}
+ #quiz-screen .opt-card.selected{transform:rotate(0) scale(1.02)!important}
+}
+@media (prefers-reduced-motion: reduce){
+ #quiz-screen .opt-card.selected{transform:none!important}
+ #quiz-screen .opt-card{margin-left:0!important;margin-right:0!important}
+ .start-cta::after{animation:none}
+}
+</style>
 </body>
 </html>
