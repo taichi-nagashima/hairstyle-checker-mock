@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A1430">
-  <meta name="description" content="6つの質問で、顔型・髪質・なりたい雰囲気に合うヘアスタイルとアイロンの使い方を提案する無料診断。SAIGEN SERIES の製品紹介（プロモーション）を含みます。">
+  <meta name="description" content="7つの質問で、顔型・髪質・なりたい雰囲気に合うヘアスタイルとアイロンの使い方を提案する無料診断。SAIGEN SERIES の製品紹介（プロモーション）を含みます。">
   <meta property="og:title" content="SAIGEN SERIES｜PERSONAL IRON &amp; STYLING">
-  <meta property="og:description" content="6つの質問で、あなたに合うヘアスタイルとアイロンの使い方を診断します。">
+  <meta property="og:description" content="7つの質問で、あなたに合うヘアスタイルとアイロンの使い方を診断します。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://taichi-nagashima.github.io/hairstyle-checker/">
 <meta property="og:image" content="https://taichi-nagashima.github.io/hairstyle-checker/iron-main.jpg">
@@ -360,7 +360,7 @@
     /* 進捗：全幅6分割・角丸0・フラット金ゲージ */
     .step-segments {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 4px;
       margin-top: 10px;
     }
@@ -822,13 +822,12 @@
     .photo-pane {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
       margin-top: 18px;
-      background: #02050E;
     }
+    .photo-pane .yt-facade, .photo-pane iframe { aspect-ratio: 16 / 9; }
     .photo-pane iframe { width: 100%; height: 100%; border: none; display: block; }
     .yt-facade {
-      position: absolute; inset: 0; width: 100%; height: 100%;
+      position: relative; width: 100%;
       padding: 0; border: none; background: #02050E; cursor: pointer; display: block;
     }
     .yt-facade img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -1942,7 +1941,21 @@
     /* fix59: 必要な長さは文が長いので、スマホ幅で溢れないよう小さく折り返し可に */
     #spec-length { font-size: 15px; white-space: normal; line-height: 1.4; letter-spacing: 0.02em; }
     #result-screen .reset-btn { font-size: 13.5px; min-height: 50px; }
-  </style>
+  
+    .video-list-head{font-size:12px;letter-spacing:.08em;margin:16px 0 8px;opacity:.75}
+    .video-list{display:flex;flex-direction:column;gap:8px;padding:0 2px 14px}
+    .video-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px;color:inherit;cursor:pointer}
+    .video-card.active{border-color:#C6A15B;background:rgba(198,161,91,.12)}
+    .video-card img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:0 0 auto}
+    .video-card-body{min-width:0}
+    .video-card-tag{display:inline-block;font-size:10px;letter-spacing:.06em;color:#C6A15B;border:1px solid rgba(198,161,91,.5);border-radius:999px;padding:1px 7px;margin-bottom:4px}
+    .video-card-title{display:block;font-size:13px;line-height:1.45;font-weight:500}
+    .video-card-note{display:block;font-size:11.5px;line-height:1.5;opacity:.72;margin-top:2px}
+    .video-card-meta{display:block;font-size:11px;opacity:.6;margin-top:3px}
+    .recipe-note{font-size:11.5px;line-height:1.6;color:#333;margin:0 0 10px}
+    #spec-time{font-size:14px;white-space:normal;letter-spacing:.02em}
+    .video-card-wrap{position:relative}.video-card-link{position:absolute;right:6px;bottom:2px;font-size:11px;color:#C6A15B;padding:12px 8px}
+</style>
 </head>
 <body ontouchstart="">
 <div id="intro-loader" aria-hidden="true">
@@ -2000,7 +2013,7 @@
       SAIGEN SERIES
     </button>
     <button type="button" class="catalog-trigger mono" onclick="toggleCatalog(true)">
-      <span>ALL 5 STYLES（全5種）</span>
+      <span>ALL 7 STYLES（全7種）</span>
       <span class="circle-arrow circle-arrow--xs" aria-hidden="true">
         <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
       </span>
@@ -2026,7 +2039,7 @@
       <div class="stage-cross" aria-hidden="true">&times;</div>
       <img class="start-iron" src="iron-float.png" alt="SAIGEN SERIES スタイリングアイロン SS-S01" width="531" height="482" onerror="this.style.display='none'">
     </div>
-    <p class="start-lead">みかみ監修。<br>6つの質問で、似合うスタイル・温度・ワックスが分かります。</p>
+    <p class="start-lead">みかみ監修。<br>7つの質問で、似合うスタイル・温度・ワックスが分かります。</p>
     <button type="button" class="start-cta" onclick="startQuiz()">
       <span class="start-cta-text">診断をはじめる</span>
       <span class="circle-arrow" aria-hidden="true">
@@ -2040,9 +2053,9 @@
     <div class="start-styles style-index-block">
       <div class="style-index-head">
         <span class="style-index-kicker">STYLE INDEX</span>
-        <span class="style-index-count">05 PATTERNS</span>
+        <span class="style-index-count">07 PATTERNS</span>
       </div>
-      <p class="start-styles-cap style-index-cap">この5スタイルの中から、あなたに合う1つを提案します</p>
+      <p class="start-styles-cap style-index-cap">この7スタイルの中から、あなたに合う1つを提案します</p>
       <ol id="start-thumbs" class="style-index"></ol>
     </div>
   </div>
@@ -2052,11 +2065,11 @@
     <div class="quiz-meta">
       <div class="quiz-step-group">
         <span id="step-counter" class="q-num-tag mono" aria-live="polite">Question 01</span>
-        <span class="q-total mono">/ 06</span>
+        <span class="q-total mono">/ 07</span>
       </div>
       <span id="q-cat" class="q-category mono">FACE ARCHITECTURE</span>
     </div>
-    <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"></div>
+    <div class="step-segments" id="segments" role="progressbar" aria-label="診断の進み具合" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"></div>
     <div class="quiz-body">
       <h2 id="q-title" class="q-heading" tabindex="-1"></h2>
       <div id="q-options" class="opt-list"></div>
@@ -2089,7 +2102,7 @@
           <div id="spec-length" class="spec-val">前髪は目にかかる長さ</div>
         </div>
         <div class="spec-cell">
-          <span class="spec-label">STYLING TIME</span>
+          <span class="spec-label">FINISH</span>
           <div id="spec-time" class="spec-val">4 MIN</div>
         </div>
       </div>
@@ -2101,12 +2114,12 @@
       </p>
       <div class="visual-stage">
         <div class="visual-tabs" role="tablist">
-          <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="pane-video" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">完成形を<wbr>動画で見る</span></button>
-          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-diagram" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">作り方</span></button>
+          <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="pane-video" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">動画で選ぶ</span></button>
+          <button id="tab-diagram" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-diagram" onclick="switchVisualTab('diagram')"><span class="v-tab-no mono">02</span><span class="v-tab-label">基本の<wbr>作り方</span></button>
           <button id="tab-recipe" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-recipe" onclick="switchVisualTab('recipe')"><span class="v-tab-no mono">03</span><span class="v-tab-label">処方</span></button>
         </div>
 
-        <p id="video-hero-caption" class="video-hero-caption"><strong>完成形イメージ</strong>　みかみ本人の実演です。仕上がりの質感と動きを、まず動画で確認してください。</p>
+        <p id="video-hero-caption" class="video-hero-caption"><strong>好きなスタイリングを選んで再現しよう</strong>　みかみ本人の実演動画です。気になる仕上がりを選んで、細かなアイロンの動きを確認できます。</p>
 
         <!-- タブ2: 作り方（進め方＋手順） -->
         <div id="pane-diagram" class="blueprint-pane hidden" role="tabpanel" aria-labelledby="tab-diagram">
@@ -2121,8 +2134,11 @@
             <span class="yt-play">▶︎</span>
           </button>
           <iframe id="yt-iframe" class="hidden" title="解説動画（YouTube）" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <p class="video-list-head">この髪型の動画から選ぶ</p>
+          <div id="video-list" class="video-list"></div>
         </div>
         <div id="pane-recipe" class="hidden" role="tabpanel" aria-labelledby="tab-recipe">
+        <p class="recipe-note">※動画によって使用アイテムが異なる場合があります。ここではあなたの髪質・スタイルに合う基本処方を提案しています。</p>
         <p class="pr-note pr-note--light">
           <span class="pr-badge">PR</span>
           <span>以下は KANTAN series 製品の紹介（プロモーション）です。</span>
@@ -2195,7 +2211,7 @@
     <!-- 2. メインセクション：最優先アイロン技術 ＆ 新作ヘアアイロン -->
     <div class="iron-master-module">
       <div class="im-header">
-        <span class="im-tag mono">PRIORITY IRON SKILL</span>
+        <span class="im-tag mono">TEMPERATURE &amp; SAFETY</span>
         <h2 id="res-iron-title" class="im-title"></h2>
       </div>
 
@@ -2222,7 +2238,7 @@
         </div>
 
 
-        <a id="res-yt-link" href="#" target="_blank" rel="noopener" class="yt-direct-btn">
+        <a id="res-yt-link" href="#" target="_blank" rel="noopener" class="yt-direct-btn hidden">
           <span>YouTubeアプリで<wbr>解説動画を<wbr>フル視聴する</span>
           <span class="yt-badge mono">▶︎ WATCH <span class="ext-arrow" aria-hidden="true">↗︎</span></span>
         </a>
@@ -2301,11 +2317,11 @@
   </div>
 </footer>
 
-<!-- 全5スタイル図鑑モーダル -->
+<!-- 全7スタイル図鑑モーダル -->
 <div id="catalog-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="スタイル図鑑" onclick="if(event.target===this) closeCatalogNav()">
   <div class="modal-sheet">
     <div class="modal-head">
-      <span class="modal-title en">ALL 5 STYLE PATTERNS</span>
+      <span class="modal-title en">ALL 7 STYLE PATTERNS</span>
       <button class="modal-close mono" onclick="closeCatalogNav()">CLOSE ×</button>
     </div>
     <div id="catalog-list"></div>
@@ -2314,20 +2330,28 @@
 
 <script>
 
-  // 全5パターンのヘアスタイル・アイロン・ワックス・美容師データ
-  const HERO_IMG = { "JJ8gOOEsL3I": "assets/hero-centerPart.jpg", "CnCOdVvWx_c": "assets/hero-shadowMash.jpg", "tiXqv6Kuzec": "assets/hero-waveMash.jpg", "4j0_mfTThSw": "assets/hero-spiralMash.jpg", "vIMsB3HS8fo": "assets/hero-upBang.jpg" };
-  const heroSrc = (videoId) => HERO_IMG[videoId] || `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+  // 全7スタイルのヘアスタイル・動画・ワックスデータ
+  const heroSrc = (style) => style.heroImage || `https://i.ytimg.com/vi/${style.videos[0].id}/hqdefault.jpg`;
   const stylesDB = {
     centerPart: {
       code: "STYLE #01",
-      en: "FEATHER CENTER PART",
-      name: "毛流れセンターパート",
+      en: "CENTER PART",
+      name: "センターパート",
+      finish: "ツヤ・毛流れ",
+      lengthGuide: "前髪は目〜鼻にかかる長さ",
+      heroImage: "assets/hero-centerPart.jpg",
       diff: "★☆☆",
       time: "4 MIN",
       desc: "おでこを見せつつ顔周りにS字の毛流れを作る、清潔感と色気を両立した王道スタイル。手首を返さない「内巻きスルー」だけで、後ろへ流れるような仕上がりを目指せます。",
       ironTitle: "「内巻きで作る毛流れ」＆「冷ます時に流す」",
-      videoId: "JJ8gOOEsL3I",
-      videoUrl: "https://youtu.be/JJ8gOOEsL3I",
+      videos: [
+        { id: "JJ8gOOEsL3I", title: "毛流れセンターパートが簡単にできるようになる方法を完全攻略！", tag: "王道・基本", note: "分け目から毛流れまで網羅した基本の一本", duration: "25:19" },
+        { id: "dFk5BO_iVDA", title: "【初心者セット】アイロンなしで作る超簡単ナチュラルセンターパートを５STEPで解説", tag: "アイロンなし", note: "まず失敗せずに始めたい人向け", duration: "17:58" },
+        { id: "Sc32W2kPPk4", title: "【5分でできる】忙しい朝でも簡単にできる時短センターパートの作り方！", tag: "時短・朝向け", note: "忙しい朝でもサッと形にしたい人向け", duration: "12:52" },
+        { id: "8UtdvQja_RU", title: "【横顔イケメン】ナチュラルセンターパートの仕方を簡単解説【初心者向け・不器用さん必見・2025年最新】", tag: "ナチュラル", note: "横顔シルエットを整える簡単ナチュラル系", duration: "17:17" },
+        { id: "8TrdR_gpb08", title: "【夏ヘア】誰でもできるオールバック風のセンターパートの作り方を完全解説。", tag: "オールバック風", note: "おでこをしっかり見せて後ろへ流す", duration: "21:32" },
+        { id: "gmojxM0yDGY", title: "【今絶対に押さえるべき】ナチュラル韓国ヘアセットの仕方をプロが簡単解説【センターパート】", tag: "韓国風", note: "ナチュラル韓国風の全工程", duration: "14:59" }
+      ],
       steps: [
         "根元から濡らし、{base}をなじませてから、眉頭の延長線を目安に分け目を作る。ドライヤーで分け目から乾かし、毛先が後ろへ流れるベースを作る（形は冷める時につくので、流したい方向に向けたまま冷ます）",
         "髪が完全に乾いた状態で、アイロンは太めの束を取り、頭皮から少し離して横から内巻きで少し斜めに挟む。中間あたりから挟んで前に持っていくと、毛流れが後ろへ流れる。下の段から、表面だけでなく段ごとに取る",
@@ -2338,16 +2362,53 @@
       subWax: { name: "うるつや", desc: "動きをつけたい時に表面へ足すワックス。ウェットなツヤと束感が出ます。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。"
     },
-    shadowMash: {
+    commaBang: {
       code: "STYLE #02",
-      en: "AIRY SHADOW MASH",
-      name: "無造作シャドウマッシュ",
+      en: "COMMA BANG",
+      name: "コンマバング",
+      finish: "柔らかツヤ・Cカール",
+      lengthGuide: "前髪は目にかかる長さ",
+      diff: "★☆☆",
+      time: "",
+      desc: "おでこを少しだけ覗かせ、前髪をCカールで流す韓国風スタイル。全開に抵抗がある人でも、軽さと清潔感を出しやすい前髪です。",
+      ironTitle: "前髪を少し覗かせるCカール",
+      videos: [
+        { id: "hcAqresLALE", title: "【髪セット メンズ】コンマバングの髪セットの仕方を徹底解説！！【2024年最新版】", tag: "王道・基本", note: "順を追って丁寧に解説する基本ベース", duration: "23:46" },
+        { id: "Q48ZrGhWXis", title: "【韓国ヘア】BTSジョングク風のナチュラルなコンマバングの作り方を完全再現してみた！", tag: "韓国風", note: "自然になじむ韓国風Cカール前髪", duration: "9:53" },
+        { id: "nhmF0r3QZUE", title: "【簡単セット】コンマバングをたった３分で作れる方法を見つけました。", tag: "時短・初心者", note: "朝の手間を減らしたい人向け", duration: "11:30" },
+        { id: "ZvACJh9ymVk", title: "【雨の日でも崩れない】最高にちょうど良いコンマバングの作り方を簡単解説！", tag: "崩れにくい", note: "湿気でも前髪が崩れにくい作り方", duration: "19:30" },
+        { id: "L6UA3GgHcfc", title: "【10分セット】最速でカッコよく！無造作コンマバングの作り方を徹底解説！！【ノーカット】", tag: "無造作", note: "動きのある無造作コンマバング", duration: "16:41" },
+        { id: "u3i1IYRoRTs", title: "【男は絶対見て】女の子が100％沼るメガネに合うコンマバングの作り方を徹底解説！", tag: "メガネ向け", note: "メガネと前髪が干渉しないバランス", duration: "18:03" }
+      ],
+      steps: [
+        "根元から濡らし、{base}をなじませてから分け目を作る。ドライヤーで根元を起こしながら乾かし、前髪が自然に落ちるベースを作る",
+        "完全に乾いた状態で、アイロンで前髪と顔周りに軽くカールをつけ、おでこが少し覗く形に整える（細かな動かし方は上の動画を参照）",
+        "仕上げは{main}を少量。つけすぎず、毛流れとツヤを整える程度に"
+      ],
+      mainWax: { name: "ニュアンス", desc: "韓国コンマバング等に向けたバーム。自然な毛流れとツヤを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
+      keepWax: { name: "うるたば", desc: "セット力4/5・ツヤ3/5のマット系ワックスで、形を決めて長く持たせたい日に。", url: "https://kantanseries.com/urutaba/" },
+      subWax: { name: "うるつや", desc: "ウェットなツヤと束感を足したい日に。", url: "https://kantanseries.com/urutsuya/" },
+      karteCut: "前髪が目にかかるコンマバングベース。分け目側に自然に流れるよう毛量調整。"
+    },
+    shadowMash: {
+      code: "STYLE #03",
+      en: "NATURAL MASH",
+      name: "無造作マッシュ",
+      finish: "ふんわりマット",
+      lengthGuide: "前髪は目にかかる長さ",
+      heroImage: "assets/hero-shadowMash.jpg",
       diff: "★☆☆",
       time: "5 MIN",
       desc: "波打ちなどの難しい技術を使わず、「外ハネ」をランダムに入れて散らすだけで空気感が出るトレンドマッシュ。アイロン初心者でも取り入れやすい動きです。",
       ironTitle: "毛先だけ外へ散らす「外ハネ散らし」",
-      videoId: "CnCOdVvWx_c",
-      videoUrl: "https://youtu.be/CnCOdVvWx_c",
+      videos: [
+        { id: "CnCOdVvWx_c", title: "【初心者向け】アイロンを使った簡単無造作マッシュの作り方をプロが日本１わかりやすく教えます。", tag: "王道・初心者", note: "外ハネ中心で再現しやすい基本", duration: "19:48" },
+        { id: "_5_RCgv3onk", title: "【ヘアセット メンズ】2025最新版！ヘアアイロンで無造作マッシュヘアを作る方法を完全解説！！", tag: "王道・定番", note: "最新基準でまとめた定番フル解説", duration: "20:17" },
+        { id: "u27vx_iVYZ8", title: "2025年春におすすめの緩め無造作マッシュの作り方徹底解説", tag: "ゆるめ", note: "作り込みすぎない緩めの動き", duration: "17:21" },
+        { id: "Q3X5RZ11Xq0", title: "【5分でできる】忙しい朝でも簡単にできる時短マッシュ髪セットの作り方！", tag: "時短・朝向け", note: "毎朝サクッと整えたい人向け", duration: "13:55" },
+        { id: "mHLJYPTOm3Y", title: "【上級者向け】日本一かっこいい無造作マッシュの作り方を徹底解説！！", tag: "上級者向け", note: "立体感重視の上級者向け無造作", duration: "18:27" },
+        { id: "xPQ_9pjVFs4", title: "【横顔が盛れる】隣の女の子が惚れてしまう無造作マッシュのヘアセットを徹底解説！", tag: "横顔重視", note: "サイド・後頭部シルエットまで整える", duration: "25:35" }
+      ],
       steps: [
         "{base}を全体になじませ、完全に乾かしてから始める。乾いた髪を手でスライスしてダッカールで止め、下の段から始める（上から入れると下の段に届かずムラになる）",
         "頭皮から少し離して根元から引きながら、毛先だけをすっと外へ散らす。グリッと曲げず、引く程度で。冷める時に形がつくので、冷める時にしっかり散らす",
@@ -2355,20 +2416,86 @@
         "仕上げは{main}を少量とり、毛先を中心に散らすようになじませる。つけすぎると重くなるので、少量から足していく"
       ],
       mainWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5のマットワックス。ゆるい束感のラウンドマッシュ向けです。", url: "https://kantanseries.com/yurutaba/" },
-      keepWax: { name: "ふわもち", desc: "束感とキープ力が欲しい日に。セット力5/5・ツヤ1/5。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "ふわもち", desc: "束感とキープ力が欲しい日に。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "うるつや", desc: "ツヤのあるウェットな質感に変えたい日に。マットな本命と対照的な仕上がりになります。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "目元ギリギリのラウンドマッシュベース。外ハネが動くよう表面にレイヤーを入れる。"
     },
+    seeThroughMash: {
+      code: "STYLE #04",
+      en: "SEE-THROUGH MASH",
+      name: "シースルーマッシュ",
+      finish: "軽め・透け感",
+      lengthGuide: "前髪は眉〜目にかかる長さ",
+      diff: "★☆☆",
+      time: "",
+      desc: "前髪に透け感を残して軽く見せるマッシュ。おでこを少し覗かせることで、重くならず清潔感のある印象になります。",
+      ironTitle: "前髪に透け感を残す軽い仕上げ",
+      videos: [
+        { id: "OqCV_E9v6F4", title: "【超簡単】プロが教える韓国風シースルーマッシュの作り方徹底解説！", tag: "王道・韓国風", note: "順を追って解説する王道", duration: "23:41" },
+        { id: "EzecI01zfEs", title: "【女子ウケ神】崩れにくい女子ウケ抜群の簡単シースルーダウンバングの作り方を教えます。【間違った方法付き】", tag: "崩れにくい", note: "前髪が割れにくくやりすぎない", duration: "20:00" },
+        { id: "EIQHR21n780", title: "【完全再現】山田涼介さん風のナチュラルシースルーマッシュの作り方徹底解説！", tag: "ナチュラル", note: "爽やかな透け感のキレイめ系", duration: "18:54" },
+        { id: "03QC31N9ZLU", title: "【新学期】周りと差別化確定するワックスなしシースルーダウンバングの作り方を徹底解説！", tag: "ワックスなし", note: "セット感控えめ派・学生向け", duration: "24:20" },
+        { id: "DKlKFjRW5wo", title: "【悪用厳禁】彼氏持ちの女の子も惚れちゃう無造作シースルーマッシュを簡単解説！", tag: "無造作", note: "透け感に無造作な動きを足す", duration: "24:09" }
+      ],
+      steps: [
+        "{base}をなじませ、ドライヤーで根元を起こしながら完全に乾かす。前髪は重く落とさず、軽さが残るベースを作る",
+        "完全に乾いた状態で、アイロンで前髪と顔周りの形を整え、おでこが少し透けて見えるバランスにする（細かな動かし方は上の動画を参照）",
+        "仕上げは{main}を少量。重くならないよう、毛先を中心に軽くなじませる"
+      ],
+      mainWax: { name: "うるつや", desc: "ウェットなツヤのワックス。軽い透け感と束感を出しやすい仕上がりに。", url: "https://kantanseries.com/urutsuya/" },
+      keepWax: { name: "ふわもち", desc: "マットワックスで、形をしっかりキープしたい日に。", url: "https://kantanseries.com/fuwamochi/" },
+      subWax: { name: "ニュアンス", desc: "バームのツヤで、毛流れのある質感に変えたい日に。", url: "https://kantanseries.com/nuance/" },
+      karteCut: "前髪眉〜目にかかるシースルーマッシュベース。前髪が重くならないよう毛量調整。"
+    },
+    upBang: {
+      code: "STYLE #05",
+      en: "UP BANG",
+      name: "アップバング",
+      finish: "立ち上げ・キープ",
+      lengthGuide: "前髪は短めでOK",
+      heroImage: "assets/hero-upBang.jpg",
+      diff: "★☆☆",
+      time: "3 MIN",
+      desc: "前髪を立ち上げておでこを見せることで、誠実さ・男らしさ・清潔感を高めるショートスタイル。オンオフ問わず取り入れやすい印象です。",
+      ironTitle: "崩れにくい「前髪90度立ち上げ」",
+      videos: [
+        { id: "vIMsB3HS8fo", title: "【簡単5step】見るだけで上手くなる！前髪の立ち上げ方を徹底解説！【ドライヤー｜スプレー｜ヘアワックス】", tag: "基本テク", note: "前髪立ち上げの5STEP", duration: "13:34" },
+        { id: "NLK_e50xw1g", title: "【まずはこれ】簡単にできる初級アップバングの作り方を徹底解説！", tag: "初級編", note: "初めて挑戦する人向け", duration: "27:50" },
+        { id: "m-AB2Q2EPaI", title: "【脱初心者】立体感のあるアップバングの作り方を美容師が完全解説！【中級編】", tag: "中級編", note: "立体的なフォルムと束感", duration: "23:19" },
+        { id: "Y3-HapoXvd4", title: "【これが本気】プロ級アップバングの作り方を美容師が完全解説！【上級編】", tag: "上級編", note: "サロン級の完成度を目指す", duration: "27:27" },
+        { id: "YmH3MOmtYOo", title: "【初心者セット】アイロンなしで作れる簡単アップバングの作り方徹底解説", tag: "アイロンなし", note: "道具を最小限にしたい人向け", duration: "15:36" },
+        { id: "Y7I5CPq3ylg", title: "【でこ広改善】前髪を上げすぎない無造作アップバングの作り方徹底解説！！", tag: "上げすぎない", note: "おでこ全開に抵抗がある人向け", duration: "19:50" }
+      ],
+      steps: [
+        "根元から濡らし、眉頭の延長線を目安に分け目（6:4が目安）を作る。ドライヤー前に{base}を中間・毛先につける",
+        "分け目だけ先に乾かして固定する。次に4本指（グッドの手）で前髪を包んで90度上に持ち上げ、ドライヤーを当てて冷めるまで待つ",
+        "髪が完全に乾いた状態で、アイロンを縦に入れ、頭皮から少し離して前髪の根元に熱を当て、冷ます。2段目も同じようにすると、上の段の重みで潰れにくくなる",
+        "仕上げの{main}は分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
+      ],
+      mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
+      keepWax: { name: "ふわもち", desc: "コンクリより軽い付け心地で、立ち上げをしっかりキープしたい日に。マットワックス。", url: "https://kantanseries.com/fuwamochi/" },
+      subWax: { name: "うるつや", desc: "動画でも使われているツヤ系ワックス。ツヤのある仕上がりに変えたい日に。", url: "https://kantanseries.com/urutsuya/" },
+      karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
+    },
     waveMash: {
-      code: "STYLE #03",
-      en: "WAVE TEXTURE MASH",
-      name: "王道束感・波打ちマッシュ",
+      code: "STYLE #06",
+      en: "WAVE MASH",
+      name: "波打ちマッシュ",
+      finish: "立体ウェーブ",
+      lengthGuide: "前髪は目にかかる長さ",
+      heroImage: "assets/hero-waveMash.jpg",
       diff: "★★☆",
       time: "6 MIN",
       desc: "アイロンを「内・外・内・外」と交互に返して均一なウェーブを作る、メンズセットの王道スタイル。平面的な直毛でも立体感を出しやすいスタイルです。",
       ironTitle: "交互に返す「波打ちウェーブ」",
-      videoId: "tiXqv6Kuzec",
-      videoUrl: "https://youtu.be/tiXqv6Kuzec",
+      videos: [
+        { id: "tiXqv6Kuzec", title: "【髪セット 初心者】明日から誰でもできる！ヘアアイロンで波打ちマッシュヘアを作る方法を完全解説！！", tag: "王道・初心者", note: "横波打ちでひし形シルエット", duration: "17:51" },
+        { id: "L-HmvHsD_OM", title: "【髪セット メンズ】最新版!!ヘアアイロンで波打ちマッシュヘアを作る方法をプロが徹底解説！", tag: "王道・代表作", note: "立体波打ちマッシュの定番", duration: "17:14" },
+        { id: "DerVKWNpceg", title: "【波打ちセット 簡単】初心者でも短時間で作れるゆるふわヘアセットの仕方を完全解説！【2025年最新】", tag: "ゆるふわ・時短", note: "強すぎないゆるふわ質感", duration: "16:54" },
+        { id: "_X-oU94Grag", title: "【波打ち ヘアアイロン】誰でも120％上手くなるアイロンで波打ちをする方法を完全解説！", tag: "基本テク", note: "横・縦波打ちの両対応", duration: "22:07" },
+        { id: "I1JPM2YlUUA", title: "【ヘアセット メンズ】前髪も動かして作る縦波打ち無造作マッシュの仕方とコツを完全攻略！", tag: "縦波打ち", note: "前髪までしっかり動きを出す", duration: "12:44" },
+        { id: "gR5DoMcXhBE", title: "【パーマ再現】今流行りの\"波巻きパーマ\"をヘアアイロンで簡単に完全再現する方法！", tag: "波巻きパーマ風", note: "パーマなしで波巻き質感を再現", duration: "13:05" }
+      ],
       steps: [
         "{base}をなじませ、ドライヤーで土台を作った状態から始める。まず前髪のくせを、力を入れず軽くスッと伸ばす（くせが強い人はここをしっかり伸ばす）",
         "髪が完全に乾いた状態で、アイロンを横に持ち、ダッカールで下の段から取りながら、頭皮から少し離した根元から「内・外・内・外」と手首を回して毛先へ進む（横波打ち）。波の回数は長さに合わせて3〜5回、2段目は最後を「外」で終わらせる",
@@ -2380,15 +2507,24 @@
       karteCut: "波打ちが2〜3段入る長さを残したマッシュベース。ハチ周りは膨らまないようタイトに。"
     },
     spiralMash: {
-      code: "STYLE #04",
-      en: "3D SPIRAL PERM STYLE",
-      name: "立体色気・スパイラルマッシュ",
+      code: "STYLE #07",
+      en: "SPIRAL MASH",
+      name: "スパイラルマッシュ",
+      finish: "縦落ちパーマ風",
+      lengthGuide: "前髪は目にかかる長さ",
+      heroImage: "assets/hero-spiralMash.jpg",
       diff: "★★★",
       time: "7 MIN",
       desc: "アイロンを縦に入れ、力を入れず左右交互に倒しながら抜く、緩く柔らかい縦落ちカール。強く入れすぎないのがコツの、上級者見えスタイルです。",
       ironTitle: "縦に入れて左右に倒す「スパイラル」",
-      videoId: "4j0_mfTThSw",
-      videoUrl: "https://youtu.be/4j0_mfTThSw",
+      videos: [
+        { id: "4j0_mfTThSw", title: "【モテる質感】スパイラルの入れ方&コツを超絶わかりやすく徹底解説！【アイロン使い方】", tag: "基本テク", note: "力を入れず縦に挟んで抜く基本", duration: "15:09" },
+        { id: "H_52roRoEaU", title: "【2026年最新】ツイストスパイラルで作る無造作マッシュの作り方を徹底解説！", tag: "ツイスパ・最新", note: "2026年最新のツイスパ無造作", duration: "16:08" },
+        { id: "EGS6KZi_cRI", title: "【パーマなしで再現】アイロンで作る無造作ダウンバングを完全解説！【ツイストスパイラルの仕方】", tag: "パーマ風再現", note: "アイロンだけでパーマ級の質感", duration: "26:15" },
+        { id: "muBkMJrY2hA", title: "【マッシュヘアセット】明日からできる！ツイストスパイラルを使ったかっこよすぎる無造作マッシュのやり方！", tag: "ツイスパ・定番", note: "縦落ち・シャープな束感", duration: "17:27" },
+        { id: "TIg6afwbdBE", title: "【無造作ヘア】2024年最新！スパイラルを使った春におすすめの女子ウケ抜群マッシュの作り方", tag: "ゆるめ", note: "強すぎない柔らかなスパイラル", duration: "18:02" },
+        { id: "XQudKtG84gA", title: "【冬の定番】スパイラルで作るかっこよすぎる無造作マッシュの作り方徹底解説！！", tag: "王道", note: "しっかり立体感を出したい人向け", duration: "14:15" }
+      ],
       steps: [
         "{base}をなじませ、完全に乾かしてから始める。ダッカールで分け取り、アイロンを縦に入れて、頭皮から少し離して根元を挟み、そのままスーッと倒す。力を入れすぎないのが大事（強く曲げると螺旋状に固まって扱いづらくなる）",
         "手首を返しながら毛先に向かって抜いていく。次の束は逆方向に倒し、前・後ろへ交互に倒していく（左右交互の動き）。スパイラルは1回通せば完結するので、緩く入れることを意識する",
@@ -2399,30 +2535,9 @@
       subWax: { name: "うるたば", desc: "束感を際立たせ、質感を変えたい日に。マット寄りの質感（セット力4/5・ツヤ3/5）。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
     },
-    upBang: {
-      code: "STYLE #05",
-      en: "SMART UP-BANG SHORT",
-      name: "爽やかアップバングショート",
-      diff: "★☆☆",
-      time: "3 MIN",
-      desc: "前髪を立ち上げておでこを見せることで、誠実さ・男らしさ・清潔感を高めるショートスタイル。オンオフ問わず取り入れやすい印象です。",
-      ironTitle: "崩れにくい「前髪90度立ち上げ」",
-      videoId: "vIMsB3HS8fo",
-      videoUrl: "https://youtu.be/vIMsB3HS8fo",
-      steps: [
-        "根元から濡らし、眉頭の延長線を目安に分け目（6:4が目安）を作る。ドライヤー前に{base}を中間・毛先につける",
-        "分け目だけ先に乾かして固定する。次に4本指（グッドの手）で前髪を包んで90度上に持ち上げ、ドライヤーを当てて冷めるまで待つ",
-        "髪が完全に乾いた状態で、アイロンを縦に入れ、頭皮から少し離して前髪の根元に熱を当て、冷ます。2段目も同じようにすると、上の段の重みで潰れにくくなる",
-        "仕上げの{main}は分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
-      ],
-      mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
-      keepWax: { name: "ふわもち", desc: "コンクリより軽い付け心地で、立ち上げをしっかりキープしたい日に。セット力5/5・ツヤ1/5のマットワックス。", url: "https://kantanseries.com/fuwamochi/" },
-      subWax: { name: "うるつや", desc: "動画でも使われているツヤ系ワックス。ツヤのある仕上がりに変えたい日に。", url: "https://kantanseries.com/urutsuya/" },
-      karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
-    },
   };
 
-  // 設問データ（6問）
+  // 設問データ（7問）
   const questions = [
     {
       cat: "01 / FACE ARCHITECTURE",
@@ -2456,13 +2571,24 @@
       options: [
         { label: "キレイめ・韓国・大人モード", desc: "シャツやスラックスに合う、色気と清潔感のある毛流れ", value: "clean" },
         { label: "ナチュラル・ゆるめトレンド", desc: "作り込みすぎない、ふわっと空気感のある無造作ヘア", value: "casual" },
-        { label: "王道モテ・束感マッシュ", desc: "立体的なウェーブと束感でシルエットを綺麗に見せたい", value: "wave" },
+        { label: "王道モテ・立体束感スタイル", desc: "立体的なウェーブと束感でシルエットを綺麗に見せたい", value: "wave" },
         { label: "ストリート・古着・パーマ風", desc: "縦落ちのスパイラルカールで圧倒的なこなれ感を出したい", value: "street" },
-        { label: "爽やか短髪・ビジネス・誠実", desc: "おでこを出して男らしく清潔感全開に決めたい", value: "biz" }
+        { label: "爽やか・ビジネス・誠実", desc: "清潔感と男らしさで好印象に決めたい", value: "biz" }
       ]
     },
     {
-      cat: "03 / HAIR THICKNESS",
+      cat: "03 / BANGS & FOREHEAD",
+      title: "前髪・おでこの見せ方はどれが好みですか？",
+      key: "bangs",
+      grid: false,
+      options: [
+        { label: "おでこをしっかり見せる", desc: "すっきり爽やか・大人っぽい印象にしたい", value: "open" },
+        { label: "おでこを少し覗かせる・透かす", desc: "全開は抵抗があるが、軽さや韓国風の抜け感は欲しい", value: "peek" },
+        { label: "前髪はしっかり下ろす", desc: "おでこを隠して、シルエットや動きで魅せたい", value: "down" }
+      ]
+    },
+    {
+      cat: "04 / HAIR THICKNESS",
       title: "あなたの髪の「太さ・硬さ」はどれに当てはまりますか？",
       key: "thickness",
       grid: false,
@@ -2473,7 +2599,7 @@
       ]
     },
     {
-      cat: "04 / HAIR CURL",
+      cat: "05 / HAIR CURL",
       title: "あなたの髪の「くせ」はありますか？",
       key: "curl",
       grid: false,
@@ -2484,7 +2610,7 @@
       ]
     },
     {
-      cat: "05 / DAMAGE HISTORY",
+      cat: "06 / DAMAGE HISTORY",
       title: "カラー・ブリーチ・パーマなどの履歴はありますか？",
       key: "damage",
       grid: false,
@@ -2496,7 +2622,7 @@
       ]
     },
     {
-      cat: "06 / IRON EXPERIENCE",
+      cat: "07 / IRON EXPERIENCE",
       title: "ヘアアイロンの経験はどのくらいですか？",
       key: "experience",
       grid: false,
@@ -2511,6 +2637,7 @@
   const answers = {
     face: { value: "round", label: "丸顔" },
     fashion: { value: "clean", label: "キレイめ・韓国・大人モード" },
+    bangs: { value: "open", label: "おでこをしっかり見せる" },
     thickness: { value: "normal", label: "普通" },
     curl: { value: "straight", label: "直毛" },
     damage: { value: "none", label: "なし" },
@@ -2610,13 +2737,17 @@
   // ===== 診断ロジック =====
   // 雰囲気→スタイルの近さ（希望が軸。顔型の補正と関門で順位が変わる）
   const fashionAffinity = {
-    clean: { centerPart: 100, waveMash: 60, upBang: 55, shadowMash: 50, spiralMash: 35},
-    casual: { shadowMash: 100, waveMash: 70, centerPart: 55, spiralMash: 50, upBang: 40},
-    wave: { waveMash: 100, shadowMash: 65, spiralMash: 60, centerPart: 55, upBang: 35},
-    street: { spiralMash: 100, shadowMash: 60, waveMash: 55, upBang: 40, centerPart: 30},
-    biz: { upBang: 100, centerPart: 65, shadowMash: 45, waveMash: 40, spiralMash: 25}
+    clean:  { centerPart: 100, commaBang: 100, seeThroughMash: 78, waveMash: 64, upBang: 55, shadowMash: 45, spiralMash: 30 },
+    casual: { shadowMash: 100, seeThroughMash: 100, centerPart: 72, waveMash: 66, commaBang: 56, spiralMash: 45, upBang: 35 },
+    wave:   { waveMash: 100, shadowMash: 66, seeThroughMash: 62, spiralMash: 60, commaBang: 55, centerPart: 50, upBang: 30 },
+    street: { spiralMash: 100, shadowMash: 62, waveMash: 58, upBang: 52, commaBang: 40, centerPart: 40, seeThroughMash: 36 },
+    biz:    { upBang: 100, centerPart: 72, commaBang: 72, seeThroughMash: 68, shadowMash: 38, waveMash: 35, spiralMash: 20 }
   };
-  const prefStyleByFashion = { clean: "centerPart", casual: "shadowMash", wave: "waveMash", street: "spiralMash", biz: "upBang"};
+  const bangsAffinity = {
+    open: { centerPart: 60, upBang: 60, commaBang: 20, seeThroughMash: 10, shadowMash: 5,  waveMash: 5,  spiralMash: 5  },
+    peek: { commaBang: 60,  seeThroughMash: 60, spiralMash: 44, waveMash: 35, shadowMash: 36, centerPart: 25, upBang: 15 },
+    down: { shadowMash: 60, waveMash: 60, spiralMash: 60, seeThroughMash: 38, commaBang: 12, centerPart: 10, upBang: 5  }
+  };
   // 顔型×スタイルの相性補正（美容業界の共通理論に基づく調査より。マイナスが大きいほど似合わせに工夫が要る）
   const faceFitDelta = {
     round: { spiralMash: -15, shadowMash: -20, waveMash: -20},
@@ -2626,7 +2757,12 @@
   // 顔型の理由（降格時の説明文に使う、理由の句）と、似合わせのコツ（採用時にも出す助言文）を分離する
   const faceFitReasons = {
     "long:upBang": "前髪を真上に立てると縦長が強調されやすい",
-    "base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい"
+    "base:shadowMash": "エラの位置で跳ねる外ハネは、エラを強調して見えやすい",
+    "round:waveMash": "波打ちはサイドに横のボリュームが出やすく、輪郭の丸みを強調して見えやすい",
+    "round:shadowMash": "外ハネはサイドに広がりやすく、輪郭の丸みを強調して見えやすい",
+    "round:spiralMash": "重めのカールは丸みと重なりやすい",
+    "long:centerPart": "分け目でおでこを縦に広く見せると、縦長のラインが強調されやすい",
+    "long:spiralMash": "重め・縦落ちのカールは縦長を強調しやすい"
   };
   const faceFitTips = {
     "round:shadowMash": "外ハネはサイドに広がりやすいので、トップに高さを出して縦のラインを作ると締まって見えます。",
@@ -2674,8 +2810,10 @@ let lastStyleName = "";
 
   function determineAndShowResult() {
     const fashion = answers.fashion.value;
-    const prefKey = prefStyleByFashion[fashion];
-    const mashStyles = ["shadowMash", "waveMash", "spiralMash"];
+    const bangs = (answers.bangs && answers.bangs.value) || "open";
+    const prefKey = Object.keys(stylesDB).reduce((best, key) =>
+      ((fashionAffinity[fashion][key] || 0) + (bangsAffinity[bangs][key] || 0)) >
+      ((fashionAffinity[fashion][best] || 0) + (bangsAffinity[bangs][best] || 0)) ? key : best, Object.keys(stylesDB)[0]);
     const notes = [];
 
     const styleOrder = Object.keys(stylesDB);
@@ -2683,7 +2821,7 @@ let lastStyleName = "";
       let excluded = null;
       if (key === "spiralMash" && answers.experience.value === "beginner") excluded = excluded || "beginner";
       const delta = (faceFitDelta[answers.face.value] || {})[key] || 0;
-      const affinity = fashionAffinity[fashion][key] || 0;
+      const affinity = (fashionAffinity[fashion][key] || 0) + (bangsAffinity[bangs][key] || 0);
       const diffLevel = (stylesDB[key].diff.match(/★/g) || []).length;
       const guard = answers.experience.value === "beginner" && diffLevel === 2 && !excluded ? 10 : 0;
       const score = excluded? -Infinity: affinity + delta - guard;
@@ -2700,7 +2838,7 @@ let lastStyleName = "";
 
     if (prefKey === chosen) {
       if (pref.delta <= -45) {
-        const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
+        const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮した方が収まりやすい";
         notes.push(`ご希望の雰囲気に最も近いスタイルです。ただし、${reason}ため、似合わせの工夫が要るスタイルでもあります。`);
       } else {
         notes.push("ご希望の雰囲気に最も近いスタイルです。");
@@ -2710,7 +2848,7 @@ let lastStyleName = "";
     } else if (beginner && pref.diffLevel === 2 && pref.delta > -45 && (scored.find(s => s.key === chosen) || {}).diffLevel === 1) {
       notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、初心者のうちは難易度★★☆だと形が安定しにくいため、まずは「${chosenName}」を提案します。慣れてきたら、図鑑から「${stylesDB[prefKey].name}」の手順も確認してみてください。`);
     } else {
-      const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮しました";
+      const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮した方が収まりやすい";
       notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、${reason}ため、今回は「${chosenName}」を提案します。`);
     }
     const chosenDelta = (faceFitDelta[answers.face.value] || {})[chosen] || 0;
@@ -2761,14 +2899,14 @@ let lastStyleName = "";
     document.getElementById("res-name").textContent = res.name;
     document.getElementById("spec-diff").textContent = res.diff;
     document.getElementById("spec-diff").setAttribute("aria-label", "難易度：" + (res.diff === "★☆☆" ? "低め" : res.diff === "★★☆" ? "中くらい" : "高め"));
-    document.getElementById("spec-length").textContent = (styleKey === "upBang") ? "前髪は短めでOK" : "前髪は目にかかる長さ";
+    document.getElementById("spec-length").textContent = res.lengthGuide || "前髪は目にかかる長さ";
     document.querySelectorAll(".safety-extra").forEach(li => li.classList.add("hidden"));
     const smBtn = document.getElementById("safety-more"); if (smBtn) smBtn.textContent = "すべての注意を見る";
-    document.getElementById("spec-time").textContent = res.time;
+    document.getElementById("spec-time").textContent = res.finish || "";
     document.getElementById("res-desc").textContent = firstSentence(res.desc);
     const chipsEl = document.getElementById("res-chips");
     if (personal && lastDiagnosisAnswers) {
-      const catNames = { face: "顔型", fashion: "雰囲気", thickness: "髪質", curl: "くせ", damage: "ダメージ", experience: "経験" };
+      const catNames = { face: "顔型", fashion: "雰囲気", bangs: "前髪", thickness: "髪質", curl: "くせ", damage: "ダメージ", experience: "経験" };
       chipsEl.innerHTML = questions.map(q => {
         const a = lastDiagnosisAnswers[q.key];
         const opt = a ? q.options.find(o => o.value === a.value) : null;
@@ -2780,22 +2918,12 @@ let lastStyleName = "";
       chipsEl.classList.add("hidden");
     }
 
-    // ビジュアル（SVG図解＆YouTube埋め込み）
-    const ytThumb = document.getElementById("yt-thumb");
-    ytThumb.style.visibility = "";
-    ytThumb.onerror = () => { if (!ytThumb.src.includes("ytimg")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/maxresdefault.jpg`; else if (!ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; else ytThumb.style.visibility = "hidden"; };
-    ytThumb.onload = () => { if (ytThumb.src.includes("ytimg") && ytThumb.naturalWidth > 0 && ytThumb.naturalWidth <= 120 && !ytThumb.src.includes("hqdefault")) ytThumb.src = `https://i.ytimg.com/vi/${res.videoId}/hqdefault.jpg`; };
-    ytThumb.src = heroSrc(res.videoId);
-    ytThumb.alt = `${res.name}の完成形イメージ`;
-    document.getElementById("yt-facade").dataset.videoId = res.videoId;
-    document.getElementById("yt-facade").classList.remove("hidden");
-    const ytIfr = document.getElementById("yt-iframe");
-    ytIfr.classList.add("hidden");
-    ytIfr.src = "about:blank";
+    // ビジュアル（動画セレクター＆YouTube埋め込み）
+    renderVideoList(res, 0);
     switchVisualTab('video');
 
     // アイロン操作セクション
-    document.getElementById("res-iron-title").textContent = res.ironTitle;
+    document.getElementById("res-iron-title").textContent = "あなたの髪質に合うアイロン設定";
     document.getElementById("res-hair-type-label").textContent = personal? "あなたの髪質・ダメージ歴に合わせた目安温度": "温度は診断を受けると、あなたの髪質に合わせて算出されます";
     document.getElementById("res-temp-large").textContent = personal? tempInfo.temp: "—";
 
@@ -2805,7 +2933,7 @@ let lastStyleName = "";
       <li><span class="step-idx mono">0${i + 1}</span><span>${st.replaceAll("{base}", stepBaseName).replaceAll("{main}", res.mainWax.name)}</span></li>
     `).join("");
 
-    document.getElementById("res-yt-link").href = res.videoUrl;
+    document.getElementById("res-yt-link").href = "https://youtu.be/" + res.videos[0].id;
     const sb = document.getElementById("safety-beginner");
     if (sb) sb.classList.toggle("hidden", !(personal && answers.experience.value === "beginner"));
 
@@ -2957,6 +3085,41 @@ let lastStyleName = "";
     `;
 
     window.scrollTo({ top: 0, behavior: "smooth"});
+  }
+  function renderVideoList(res, activeIdx) {
+    const list = document.getElementById("video-list");
+    list.innerHTML = res.videos.map((v, i) => `
+      <div class="video-card-wrap"><button type="button" class="video-card${i === activeIdx ? " active" : ""}" onclick="selectVideo('${res.code}', ${i})" aria-pressed="${i === activeIdx}">
+        <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <span class="video-card-body">
+          <span class="video-card-tag">${v.tag}</span>
+          <span class="video-card-title">${v.title}</span>
+          <span class="video-card-note">${v.note}</span>
+          <span class="video-card-meta">${v.duration}</span>
+        </span>
+      </button>
+      <a class="video-card-link" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">YouTubeで見る ↗︎</a>
+      </div>`).join("");
+    const v = res.videos[activeIdx];
+    const ytThumb = document.getElementById("yt-thumb");
+    ytThumb.style.visibility = "";
+    ytThumb.onerror = () => { ytThumb.onerror = null; ytThumb.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; };
+    ytThumb.src = activeIdx === 0 ? heroSrc(res) : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    ytThumb.alt = `${res.name}の完成形イメージ`;
+    document.getElementById("yt-facade").dataset.videoId = v.id;
+    document.getElementById("yt-facade").classList.remove("hidden");
+    const ytIfr = document.getElementById("yt-iframe");
+    ytIfr.classList.add("hidden");
+    ytIfr.src = "about:blank";
+    window.__currentStyleCode = res.code;
+    window.__currentRes = res;
+  }
+  function selectVideo(code, idx) {
+    const res = window.__currentRes;
+    if (!res || res.code !== code) return;
+    renderVideoList(res, idx);
+    const cards = document.querySelectorAll("#video-list .video-card");
+    if (cards[idx]) cards[idx].focus({ preventScroll: true });
   }
   function playVideo() {
     const facade = document.getElementById("yt-facade");
@@ -3156,11 +3319,11 @@ let lastStyleName = "";
         const s = stylesDB[key];
         return `
           <div class="catalog-card">
-            <div class="cat-svg-box"><img class="cat-thumb" src="${heroSrc(s.videoId)}" onload="if(this.naturalWidth>0&&this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"></div>
+            <div class="cat-svg-box"><img class="cat-thumb" src="${heroSrc(s)}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.videos[0].id}/hqdefault.jpg';" alt="${s.name}の完成形イメージ" loading="lazy"></div>
             <div class="cat-card-body">
               <span class="cat-code mono">${s.code} / ${s.diff}</span>
               <div class="cat-name">${s.name}</div>
-              <p class="cat-iron">優先操作：${s.ironTitle}</p>
+              <p class="cat-iron">基本ポイント：${s.ironTitle}／動画${s.videos.length}本</p>
               <button type="button" class="cat-select-btn" onclick="openStylePage('${key}');" >
                 <span>このスタイルを見る</span>
                 <span class="circle-arrow circle-arrow--xs" aria-hidden="true">
@@ -3312,7 +3475,11 @@ let lastStyleName = "";
     if (!location.hash) { try { const sv = sessionStorage.getItem("hs_hash"); if (sv) history.replaceState(null, "", "#r=" + sv); } catch (e) {} }
     const m = location.hash.match(/^#r=([a-z,]+)$/);
     if (m) {
-      const vals = m[1].split(",");
+      let vals = m[1].split(",");
+      if (vals.length === 6) {
+        const bangsByFashion = { clean: "open", casual: "down", wave: "down", street: "down", biz: "open" };
+        vals = [vals[0], vals[1], bangsByFashion[vals[1]] || "open", vals[2], vals[3], vals[4], vals[5]];
+      }
       if (vals.length === questions.length) {
         let ok = true;
         questions.forEach((q, i) => {
