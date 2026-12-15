@@ -629,7 +629,7 @@
     .res-container {
       position: relative;
       isolation: isolate;    /* セクション背景（全幅の帯）を本文の背面に敷く */
-      margin-top: 56px;
+      margin-top: 32px;
       animation: fadeIn .7s var(--ease-out);
     }
 
@@ -649,7 +649,7 @@
     }
 
     /* 1. HERO — 診断結果（ダーク：コバルト深光、ピンク・紫なし） */
-    .editorial-box { margin-bottom: 0; }
+    .editorial-box { margin-bottom: 0; padding-bottom: 36px; }
     .editorial-box::before {
       top: -120px;
       background: transparent;
@@ -659,7 +659,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--w-line);
       font-size: 10px;
       color: var(--w-56);
@@ -673,7 +673,7 @@
       letter-spacing: 0.2em;
       font-weight: 500;
     }
-    .ed-header { padding: 52px 0 40px; }
+    .ed-header { padding: 28px 0 22px; }
     .style-en-sub {
       display: block;
       font-family: var(--f-label);
@@ -681,7 +681,7 @@
       font-weight: 400;
       letter-spacing: 0.32em;
       color: var(--metal);
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
     .style-main-title {
       /* 最長の分割不可語（例：13字のカタカナ連続）が375px幅で1行に収まる上限 */
@@ -700,27 +700,37 @@
 
     .spec-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       border: 1px solid var(--w-line);
       border-radius: var(--r-card);
       background: var(--glass);
-      margin-bottom: 28px;
+      margin-bottom: 20px;
       text-transform: none;
       letter-spacing: 0;
     }
     .spec-cell {
-      padding: 20px 6px 18px;
+      padding: 16px 10px 14px;
       text-align: center;
       position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
     }
-    .spec-cell + .spec-cell::before {
+    .spec-cell:nth-child(2)::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 20px;
-      bottom: 20px;
+      top: 16px;
+      bottom: 16px;
       width: 1px;
       background: var(--w-line);
+    }
+    .spec-cell--full {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--w-line);
+      padding: 14px 16px 15px;
     }
     .spec-label {
       display: block;
@@ -730,6 +740,10 @@
       white-space: nowrap;
     }
     .spec-val {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: var(--f-display);
       font-size: 20px;
       font-weight: 300;
@@ -740,7 +754,7 @@
       color: var(--white);
     }
     #spec-diff { color: var(--gold); letter-spacing: 0.12em; }
-    .res-hero-pr { margin: 0 0 14px; }
+    .res-hero-pr { margin: 0 0 12px; }
 
     /* Visual stage (dark navy panel, full-bleed on phones — コバルト深光) */
     .visual-stage {
@@ -754,12 +768,12 @@
       border-top: 1px solid var(--w-line);
       border-bottom: 1px solid var(--w-line);
     }
-    /* タブ：ピル型のセグメントコントロール */
+    /* タブ：ピル型のセグメントコントロール（2分割） */
     .visual-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
-      margin: 18px var(--gutter) 0;
+      margin: 16px var(--gutter);
       padding: 4px;
       border: 1px solid var(--w-line);
       border-radius: var(--r-pill);
@@ -767,18 +781,19 @@
     }
     .v-tab {
       position: relative;
+      min-width: 0;
       min-height: 44px;
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       background: transparent;
       border: 0;
       border-radius: var(--r-pill);
       color: var(--w-56);
-      padding: 10px 14px;
-      text-align: left;
+      padding: 10px 12px;
+      text-align: center;
       cursor: pointer;
       transition: color .3s var(--ease), background-color .3s var(--ease);
     }
@@ -788,7 +803,7 @@
     .v-tab:active { opacity: .75; }
     .v-tab-no { font-size: 10px; color: var(--gold); letter-spacing: 0.1em; }
     .v-tab.active .v-tab-no { color: var(--gold-deep); }
-    .v-tab-label { font-size: 11.5px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; }
+    .v-tab-label { font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; white-space: nowrap; }
 
     .blueprint-pane {
       padding: 26px var(--gutter) 22px;
@@ -810,8 +825,8 @@
     #diagram-caption { font-size: 10px; color: var(--w-58); white-space: nowrap; }
 
     .video-hero-caption {
-      margin-top: 18px;
-      padding: 0 20px;
+      margin-top: 0;
+      padding: 0 var(--gutter);
       font-size: 13.5px;
       line-height: 1.7;
       letter-spacing: 0.04em;
@@ -822,16 +837,40 @@
     .photo-pane {
       position: relative;
       width: 100%;
-      margin-top: 18px;
+      margin-top: 14px;
     }
-    .photo-pane .yt-facade, .photo-pane iframe { aspect-ratio: 16 / 9; }
-    .photo-pane iframe { width: 100%; height: 100%; border: none; display: block; }
-    .yt-facade {
-      position: relative; width: 100%;
-      padding: 0; border: none; background: #02050E; cursor: pointer; display: block;
+    .photo-pane .yt-facade {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      padding: 0;
+      border: none;
+      background: #02050E;
+      cursor: pointer;
+      display: block;
+      overflow: hidden;
+      line-height: 0;
     }
-    .yt-facade img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    @media (hover: hover) {
+    .photo-pane .yt-facade::before {
+      content: "";
+      display: block;
+      padding-top: 56.25%;
+    }
+    .photo-pane .yt-facade img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .photo-pane iframe {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border: none;
+      display: block;
     }
 
     .ed-body {
@@ -846,7 +885,7 @@
       border-radius: var(--r-card);
       background: var(--glass);
       padding: 16px 20px 16px 38px;
-      margin: 16px 0 56px;
+      margin: 14px 0 0;
       font-size: 12.5px;
       line-height: 1.85;
       color: var(--w-72);
@@ -861,13 +900,13 @@
       background: transparent;
       color: var(--white);
       margin: 0 calc(-1 * var(--gutter));
-      padding-bottom: 96px;
+      padding-bottom: 44px;
     }
     .iron-master-module::before {
       background: var(--bg-cobalt-section);
       border-top: 1px solid var(--w-line);
     }
-    .im-header { padding: 96px 24px 40px; }
+    .im-header { padding: 40px var(--gutter) 22px; }
     .im-tag {
       display: inline-flex;
       align-items: center;
@@ -878,26 +917,28 @@
       font-size: 10px;
       font-weight: 500;
       padding: 7px 16px 6px 14px;
-      margin-bottom: 26px;
+      margin-bottom: 16px;
       white-space: nowrap;
     }
     .im-tag::before { content: ""; width: 5px; height: 5px; border-radius: var(--r-pill); background: currentColor; }
     .im-title {
       font-family: var(--f-sans);
-      font-size: clamp(25px, 7.2vw, 36px);
+      font-size: clamp(22px, 6.4vw, 30px);
       font-weight: 300;
-      line-height: 1.55;
-      letter-spacing: 0.06em;
+      line-height: 1.48;
+      letter-spacing: 0.04em;
       font-feature-settings: "palt";
       text-wrap: balance;
     }
 
-    .recipe-panel { padding: 8px 24px 52px; }
+    .recipe-panel { padding: 4px var(--gutter) 28px; }
     .temp-display {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      padding: 28px 26px 26px;
+      padding: 18px 16px;
       margin-bottom: 8px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--w-line);
@@ -905,24 +946,38 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
     .temp-label {
-      font-size: 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 12.5px;
       font-weight: 400;
       color: var(--w-72);
       line-height: 1.7;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
     }
     .temp-number {
+      flex: 0 0 auto;
+      padding-left: 14px;
+      border-left: 1px solid var(--w-line);
       font-family: var(--f-display);
-      font-size: 72px;
+      font-size: clamp(40px, 10.6vw, 56px);
       font-weight: 200;
       line-height: 1;
       letter-spacing: 0.01em;
       text-transform: none;
+      white-space: nowrap;
+      text-align: right;
       color: var(--white);
       background: linear-gradient(180deg, #FFFFFF 12%, var(--metal) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+    @media (min-width: 480px) {
+      .temp-display { padding: 22px 24px; gap: 20px; }
+      .temp-number { padding-left: 20px; }
     }
 
     .safety-box {
@@ -1057,15 +1112,15 @@
       background: rgba(124, 94, 39, 0.07);
       color: var(--gold-deep);
     }
-    .iron-master-module .pr-note { margin: 0 24px 16px; }
+    .iron-master-module .pr-note { margin: 0 var(--gutter) 12px; }
 
     /* 製品カード：深紺＋コバルト深光＋紺系柔らか影（オーロラ・強青発光廃止） */
     .iron-product-box {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      margin: 0 14px;
-      padding: 52px 24px 26px;
+      margin: 0 var(--gutter);
+      padding: 20px 18px 22px;
       background:
         radial-gradient(88% 58% at 100% 0%, rgba(44, 74, 134, 0.34) 0%, transparent 62%),
         radial-gradient(88% 68% at 0% 100%, rgba(11, 58, 143, 0.24) 0%, transparent 64%),
@@ -1082,8 +1137,31 @@
       pointer-events: none;
       background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.06) 48%, transparent 58%);
     }
-    .gear-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; display: block; border-radius: var(--r-card); margin-bottom: 18px; }
-    .pm-img { width: 84px; height: 84px; object-fit: contain; display: block; margin-bottom: 10px; }
+    .gear-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 730 / 553;
+      object-fit: contain;
+      display: block;
+      border-radius: var(--r-card);
+      margin-bottom: 18px;
+    }
+    .pm-img {
+      width: 100px;
+      height: 100px;
+      flex: 0 0 100px;
+      padding: 6px;
+      background: var(--white);
+      border: 1px solid rgba(25, 25, 25, 0.06);
+      border-radius: 12px;
+      object-fit: contain;
+      display: block;
+      margin: 0;
+    }
+    @media (min-width: 440px) {
+      .pm-img { width: 112px; height: 112px; flex: 0 0 112px; }
+    }
     .acc-prod-img { width: 72px; height: 72px; object-fit: contain; display: block; margin-bottom: 8px; }
     .gear-eyebrow {
       display: flex;
@@ -1094,7 +1172,7 @@
       letter-spacing: 0.2em;
       line-height: 1.6;
       color: var(--gold);
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
     .gear-eyebrow::before {
       content: "";
@@ -1107,28 +1185,34 @@
     .gear-mikami { margin: 0 0 10px; font-size: 12.5px; line-height: 1.7; color: var(--w-72); }
     .gear-headline {
       font-family: var(--f-sans);
-      font-size: clamp(26px, 7.4vw, 36px);
+      font-size: clamp(18px, 4.8vw, 27px);
       font-weight: 300;
       line-height: 1.5;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       font-feature-settings: "palt";
-      margin-bottom: 24px;
+      margin-bottom: 16px;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .gear-hl-chunk {
+      display: inline-block;
+      white-space: nowrap;
     }
     .gear-solution-text {
       font-size: 13.5px;
-      line-height: 2;
+      line-height: 1.85;
       color: var(--w-72);
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
     .gear-solution-text + .gear-solution-text {
       border-top: 1px solid var(--w-line);
       padding-top: 20px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
       font-size: 12.5px;
       color: var(--w-90);
       letter-spacing: 0.05em;
     }
-    .gear-price-note { font-size: 11px; color: var(--w-72); }
+    .gear-price-note { font-size: 11px; line-height: 1.7; color: var(--w-72); margin-bottom: 20px; }
 
     .cta-primary {
       display: flex;
@@ -1172,65 +1256,91 @@
       border: 0;
       color: var(--ink);
       margin-bottom: 0;
-      padding-bottom: 96px;
+      padding-bottom: 44px;
     }
     .pairing-module::before { background: var(--white); }
     .pm-head {
-      padding: 0 0 36px;
+      padding: 0 0 18px;
       display: flex;
       flex-direction: column-reverse;
-      gap: 14px;
+      gap: 6px;
     }
     .pm-kicker { font-size: 10px; color: var(--ink-3); white-space: nowrap; }
     .pm-title {
       font-family: var(--f-sans);
-      font-size: clamp(30px, 8.8vw, 44px);
+      font-size: clamp(22px, 6vw, 28px);
       font-weight: 300;
       line-height: 1.4;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       font-feature-settings: "palt";
       color: var(--ink);
     }
     .pm-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .pm-item {
-      padding: 30px 24px 24px;
+      padding: 18px 16px 16px;
       background: var(--mist);
       border: 0;
       border-radius: var(--r-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
+      min-width: 0;
+    }
+    @media (min-width: 440px) {
+      .pm-item { padding: 20px 20px 18px; }
+    }
+    .pm-item-top { min-width: 0; }
+    .pm-item-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+    @media (min-width: 440px) {
+      .pm-item-body { gap: 18px; }
+    }
+    .pm-item-info {
+      flex: 1;
+      min-width: 0;
     }
     .pm-role {
       display: block;
       font-size: 10px;
       font-weight: 500;
+      letter-spacing: 0.14em;
       color: var(--gold-deep);
-      margin-bottom: 12px;
-      white-space: nowrap;
+      margin-bottom: 10px;
+      white-space: normal;
     }
     .pm-name {
       font-family: var(--f-sans);
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 1.5;
-      letter-spacing: 0.06em;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
       font-feature-settings: "palt";
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
+    }
+    @media (min-width: 440px) {
+      .pm-name { font-size: 18px; }
     }
     .pm-desc {
-      font-size: 13px;
-      line-height: 1.9;
+      font-size: 12.5px;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
       color: var(--ink-2);
+    }
+    @media (min-width: 440px) {
+      .pm-desc { font-size: 13px; }
     }
     .pm-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 50px;
-      padding: 0 22px;
+      min-height: 48px;
+      padding: 0 20px;
       border: 1px solid var(--ink);
       border-radius: var(--r-pill);
       color: var(--ink);
@@ -1248,23 +1358,47 @@
       .pm-link:hover .circle-arrow--light { background: var(--white); border-color: var(--white); color: var(--ink); transform: translateX(1px); }
     }
     .pm-link:active { background: var(--ink); color: var(--white); transform: scale(0.985); }
-    @media (min-width: 520px) {
-      .pm-grid { grid-template-columns: 1fr 1fr; }
-      .pm-item + .pm-item { border-left: 0; }
-    }
-    .pm-cands { margin-top: 28px; border-top: 1px solid var(--line-strong); padding-top: 26px; }
-    .pm-cands-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
-    .pm-cands-title { font-size: 16px; font-weight: 500; color: var(--ink); letter-spacing: 0.04em; }
+    .pm-cands { margin-top: 22px; border-top: 1px solid var(--line-strong); padding-top: 20px; }
+    .pm-cands-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 14px; }
+    .pm-cands-title { font-size: 15px; font-weight: 500; color: var(--ink); letter-spacing: 0.03em; }
     .pm-cand-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .pm-cand { padding: 20px; background: var(--mist); border-radius: var(--r-card); }
-    .pm-cand-img { width: 64px; height: 64px; object-fit: contain; display: block; margin-bottom: 8px; }
-    .pm-cand-name { font-family: var(--f-sans); font-size: 17px; font-weight: 400; color: var(--ink); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .pm-cand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 16px 14px 12px;
+      background: var(--mist);
+      border-radius: var(--r-card);
+    }
+    .pm-cand-img {
+      width: 96px;
+      height: 96px;
+      padding: 6px;
+      background: var(--white);
+      border: 1px solid rgba(25, 25, 25, 0.06);
+      border-radius: 12px;
+      object-fit: contain;
+      display: block;
+      margin: 2px auto 12px;
+    }
+    .pm-cand-name { font-family: var(--f-sans); font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--ink); margin-bottom: 6px; letter-spacing: 0.02em; }
+    .pm-cand .pm-specs { margin: 8px 0 12px; }
+    .pm-cand-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pm-cand-foot .pm-price { margin-top: 0; }
+    .pm-cand-foot .pm-price:empty { display: none; }
     .pm-cand-link {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
       gap: 4px;
-      margin-top: 10px;
+      margin-top: 0;
       font-size: 12px;
       font-weight: 500;
       color: var(--ink);
@@ -1279,8 +1413,10 @@
     .pm-spray { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
     .pm-spray a { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
     @media (hover: hover) { .pm-spray a:hover { color: var(--gold-deep); } }
-    @media (min-width: 520px) {
-      .pm-cand-grid { grid-template-columns: 1fr 1fr; }
+    @media (min-width: 480px) {
+      .pm-cand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+      .pm-cand-foot .pm-price { min-height: 1.6em; }
+      .pm-cand-foot .pm-price:empty { display: block; }
     }
 
     /* INTRO LOADER — SAIGEN公式ローダーの仕様（線の太さ・時間・イージング）を移植。
@@ -1528,14 +1664,14 @@
     .notes {
       counter-reset: note;
       color: var(--ink);
-      padding: 88px 0 96px;
+      padding: 40px 0 40px;
     }
     .notes::before { background: var(--mist); }
     .notes-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 28px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--line-strong);
       font-family: var(--f-display);
       font-size: clamp(22px, 7vw, 32px);
@@ -1554,7 +1690,7 @@
       position: relative;
       display: block;
       list-style: none;
-      padding: 26px 52px 26px 42px;
+      padding: 20px 48px 20px 36px;
       font-size: 14.5px;
       font-weight: 400;
       line-height: 1.7;
@@ -1573,7 +1709,7 @@
       content: counter(note, decimal-leading-zero);
       position: absolute;
       left: 0;
-      top: 28px;
+      top: 22px;
       font-family: var(--f-display);
       font-size: 13px;
       font-weight: 300;
@@ -1598,7 +1734,7 @@
     }
     details[open].minimal-acc summary::after { transform: rotate(45deg); }
     .acc-content {
-      padding: 0 0 32px 42px;
+      padding: 0 0 24px 36px;
       font-size: 13.5px;
       line-height: 2;
       color: var(--ink-2);
@@ -1670,7 +1806,7 @@
     .reset-btn {
       width: 100%;
       min-height: 58px;
-      margin-top: 72px;
+      margin-top: 32px;
       background: transparent;
       border: 1px solid var(--w-line-strong);
       border-radius: var(--r-pill);
@@ -1877,11 +2013,13 @@
     @media (min-width: 600px) {
       :root { --gutter: 28px; }
       .quiz-frame { margin-top: 88px; min-height: calc(100svh - 88px); }
+      .res-container { margin-top: 40px; }
       .visual-stage { margin-left: 0; margin-right: 0; border: 1px solid var(--w-line); border-radius: var(--r-card); }
       .iron-master-module { margin-left: 0; margin-right: 0; }
-      .im-header, .recipe-panel { padding-left: 0; padding-right: 0; }
+      .im-header { padding: 44px 0 24px; }
+      .recipe-panel { padding: 4px 0 32px; }
       .iron-master-module .pr-note { margin-left: 0; margin-right: 0; }
-      .iron-product-box { margin-left: 0; margin-right: 0; padding: 60px 40px 32px; }
+      .iron-product-box { margin-left: 0; margin-right: 0; padding: 28px 28px 26px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1905,44 +2043,86 @@
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* fix53: text diet — verdict / chips / flow / safety toggle / iron chips / pm price+specs */
-    .res-verdict { font-size: 15px; line-height: 1.8; font-weight: 400; margin: 16px 0 0; }
+    .res-verdict { font-size: 15px; line-height: 1.85; font-weight: 400; margin: 18px 0 0; word-break: normal; overflow-wrap: break-word; line-break: strict; }
     .res-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
     .res-chip { font-size: 11.5px; color: rgba(237, 239, 243, 0.66); border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 5px 11px; }
     .res-chip b { color: var(--mist); font-weight: 400; }
-    #spec-length { font-size: 12.5px; line-height: 1.55; }
     .flow-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 16px 0 2px; }
     .flow-chips span { font-size: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 6px 12px; }
     .flow-chips i { color: var(--gold); font-style: normal; font-size: 11px; }
     .safety-more-row { list-style: none; }
     .safety-more { background: none; border: 0; border-top: 1px solid var(--w-line); width: 100%; text-align: left; padding: 10px 0 2px; margin-top: 8px; font-size: 12.5px; color: var(--gold); cursor: pointer; min-height: 44px; font-family: inherit; }
-    .iron-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .iron-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
     .iron-chip { font-size: 11.5px; border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 5px 11px; }
-    .pm-price { font-size: 12px; color: #5F5F5F; margin-top: 6px; }
+    .pm-price { font-size: 12px; line-height: 1.6; color: #5F5F5F; margin-top: 6px; letter-spacing: 0.02em; }
+    .pm-item .pm-price:empty { display: none; }
     .pm-specs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
     .pm-specs span { font-size: 10.5px; background: var(--white); color: #3F3F3F; border-radius: var(--r-pill); padding: 3px 8px; }
-    #pane-recipe .pairing-module { padding-bottom: 12px; }
+    #pane-recipe .pairing-module { padding-bottom: 0; }
     /* fix56: 処方タブは白背景のパネルにし、モジュール本来の明色デザインで見せる */
-    #pane-recipe { background: var(--white); padding: 30px var(--gutter) 26px; }
+    #pane-recipe { background: var(--white); padding: 22px 16px 22px; }
+    @media (min-width: 440px) {
+      #pane-recipe { padding: 24px var(--gutter) 24px; }
+    }
     #pane-recipe .pairing-module::before { display: none; }
     #pane-recipe .pm-spray a { padding: 12px 0; display: inline-block; }
-    #pane-recipe .pr-note { margin-bottom: 20px; }
-    /* fix59: 必要な長さは文が長いので、スマホ幅で溢れないよう小さく折り返し可に */
-    #spec-length { font-size: 15px; white-space: normal; line-height: 1.4; letter-spacing: 0.02em; }
+    #pane-recipe .pr-note { margin-bottom: 16px; }
+    #pane-recipe .pm-name,
+    #pane-recipe .pm-cand-name,
+    #pane-recipe .pm-desc,
+    #pane-recipe .pm-price,
+    #pane-recipe .pm-spray,
+    #pane-recipe .recipe-note {
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: wrap;
+    }
+    /* fix59: スペック値の日本語表記を自然かつ折り返し可能に */
+    #spec-length {
+      font-family: var(--f-sans);
+      font-size: clamp(13.5px, 3.8vw, 15px);
+      font-weight: 400;
+      white-space: normal;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    #spec-time {
+      font-family: var(--f-sans);
+      font-size: clamp(13px, 3.6vw, 15px);
+      font-weight: 400;
+      white-space: normal;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
     #result-screen .reset-btn { font-size: 13.5px; min-height: 50px; }
-  
-    .video-list-head{font-size:12px;letter-spacing:.08em;margin:16px 0 8px;opacity:.75}
-    .video-list{display:flex;flex-direction:column;gap:8px;padding:0 2px 14px}
-    .video-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px;color:inherit;cursor:pointer}
+    body:has(#result-screen:not(.hidden)) .site-foot {
+      max-width: calc(560px - 2 * var(--gutter));
+      width: calc(100% - 2 * var(--gutter));
+      margin-top: 40px;
+      padding: 24px 0 0;
+    }
+    body:has(#result-screen:not(.hidden)) .foot-brand {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .video-list-head{font-size:12px;letter-spacing:.08em;margin:16px 0 8px;padding:0 var(--gutter);opacity:.75}
+    .video-list{display:flex;flex-direction:column;gap:8px;padding:0 var(--gutter) 18px}
+    .video-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 8px;color:inherit;cursor:pointer}
     .video-card.active{border-color:#C6A15B;background:rgba(198,161,91,.12)}
     .video-card img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:0 0 auto}
-    .video-card-body{min-width:0}
+    .video-card-body{flex:1;min-width:0}
     .video-card-tag{display:inline-block;font-size:10px;letter-spacing:.06em;color:#C6A15B;border:1px solid rgba(198,161,91,.5);border-radius:999px;padding:1px 7px;margin-bottom:4px}
-    .video-card-title{display:block;font-size:13px;line-height:1.45;font-weight:500}
-    .video-card-note{display:block;font-size:11.5px;line-height:1.5;opacity:.72;margin-top:2px}
-    .video-card-meta{display:block;font-size:11px;opacity:.6;margin-top:3px}
+    .video-card-title{display:block;font-size:13px;line-height:1.45;font-weight:500;word-break:normal;overflow-wrap:break-word;line-break:strict}
+    .video-card-note{display:block;font-size:11.5px;line-height:1.5;opacity:.72;margin-top:2px;word-break:normal;overflow-wrap:break-word;line-break:strict}
+    .video-card-meta{display:block;font-size:11px;line-height:1.5;opacity:.6;margin-top:6px;padding-right:108px}
     .recipe-note{font-size:11.5px;line-height:1.6;color:#333;margin:0 0 10px}
-    #spec-time{font-size:14px;white-space:normal;letter-spacing:.02em}
-    .video-card-wrap{position:relative}.video-card-link{position:absolute;right:6px;bottom:2px;font-size:11px;color:#C6A15B;padding:12px 8px}
+    .video-card-wrap{position:relative}.video-card-link{position:absolute;right:4px;bottom:1px;font-size:11px;line-height:1.5;color:#C6A15B;padding:18px 8px 10px;white-space:nowrap;text-underline-offset:3px}
 </style>
 </head>
 <body ontouchstart="">
@@ -2086,12 +2266,12 @@
           <div id="spec-diff" class="spec-val">★☆☆</div>
         </div>
         <div class="spec-cell">
-          <span class="spec-label">LENGTH（必要な長さ）</span>
-          <div id="spec-length" class="spec-val">前髪は目にかかる長さ</div>
-        </div>
-        <div class="spec-cell">
           <span class="spec-label">FINISH</span>
           <div id="spec-time" class="spec-val">4 MIN</div>
+        </div>
+        <div class="spec-cell spec-cell--full">
+          <span class="spec-label">LENGTH（必要な長さ）</span>
+          <div id="spec-length" class="spec-val">前髪は目にかかる長さ</div>
         </div>
       </div>
 
@@ -2131,22 +2311,30 @@
       </div>
       <div class="pm-grid">
         <div class="pm-item">
-          <div>
+          <div class="pm-item-top">
             <span class="pm-role mono">01 / BEFORE IRON</span>
-            <img id="wax-base-img" class="pm-img" width="84" height="84" loading="lazy" decoding="async" alt="">
-            <div id="wax-base-name" class="pm-name"></div>
-            <p id="wax-base-desc" class="pm-desc"></p>
-            <div id="wax-base-price" class="pm-price"></div>
+            <div class="pm-item-body">
+              <img id="wax-base-img" class="pm-img" width="112" height="112" loading="lazy" decoding="async" alt="">
+              <div class="pm-item-info">
+                <div id="wax-base-name" class="pm-name"></div>
+                <p id="wax-base-desc" class="pm-desc"></p>
+                <div id="wax-base-price" class="pm-price"></div>
+              </div>
+            </div>
           </div>
           <a id="wax-base-url" href="#" target="_blank" rel="noopener" class="pm-link"><span>詳細を見る</span><span class="ext-arrow" aria-hidden="true">↗︎</span></a>
         </div>
         <div class="pm-item">
-          <div>
+          <div class="pm-item-top">
             <span class="pm-role mono">02 / FINISH STYLING</span>
-            <img id="wax-main-img" class="pm-img" width="84" height="84" loading="lazy" decoding="async" alt="">
-            <div id="wax-main-name" class="pm-name"></div>
-            <p id="wax-main-desc" class="pm-desc"></p>
-            <div id="wax-main-price" class="pm-price"></div>
+            <div class="pm-item-body">
+              <img id="wax-main-img" class="pm-img" width="112" height="112" loading="lazy" decoding="async" alt="">
+              <div class="pm-item-info">
+                <div id="wax-main-name" class="pm-name"></div>
+                <p id="wax-main-desc" class="pm-desc"></p>
+                <div id="wax-main-price" class="pm-price"></div>
+              </div>
+            </div>
           </div>
           <a id="wax-main-url" href="#" target="_blank" rel="noopener" class="pm-link"><span>詳細を見る</span><span class="ext-arrow" aria-hidden="true">↗︎</span></a>
         </div>
@@ -2159,21 +2347,25 @@
         <div class="pm-cand-grid">
           <div class="pm-cand">
             <span class="pm-role mono">KEEP / キープ重視</span>
-            <img id="wax-keep-img" class="pm-cand-img" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <img id="wax-keep-img" class="pm-cand-img" width="96" height="96" loading="lazy" decoding="async" alt="">
             <div id="wax-keep-name" class="pm-cand-name"></div>
             <p id="wax-keep-desc" class="pm-desc"></p>
             <div id="wax-keep-specs" class="pm-specs"></div>
-            <div id="wax-keep-price" class="pm-price"></div>
-            <a id="wax-keep-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+            <div class="pm-cand-foot">
+              <div id="wax-keep-price" class="pm-price"></div>
+              <a id="wax-keep-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+            </div>
           </div>
           <div class="pm-cand">
             <span class="pm-role mono">TEXTURE / 質感チェンジ</span>
-            <img id="wax-sub-img" class="pm-cand-img" width="64" height="64" loading="lazy" decoding="async" alt="">
+            <img id="wax-sub-img" class="pm-cand-img" width="96" height="96" loading="lazy" decoding="async" alt="">
             <div id="wax-sub-name" class="pm-cand-name"></div>
             <p id="wax-sub-desc" class="pm-desc"></p>
             <div id="wax-sub-specs" class="pm-specs"></div>
-            <div id="wax-sub-price" class="pm-price"></div>
-            <a id="wax-sub-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+            <div class="pm-cand-foot">
+              <div id="wax-sub-price" class="pm-price"></div>
+              <a id="wax-sub-url" href="#" target="_blank" rel="noopener" class="pm-cand-link">公式ページで見る <span class="ext-arrow" aria-hidden="true">↗︎</span></a>
+            </div>
           </div>
         </div>
         <p class="pm-spray">仕上げに長くキープしたい日は、<a href="https://kantanseries.com/kachitto/" target="_blank" rel="noopener">かちっと（ヘアスプレー）↗︎</a>を。作った質感をそのまま活かす、全スタイル対応の仕上げスプレーです。</p>
@@ -2235,7 +2427,7 @@
         <img class="gear-img" src="iron-card.jpg" width="730" height="553" loading="lazy" decoding="async" onerror="this.classList.add('hidden')" alt="SAIGEN SERIES スタイリングアイロン SS-S01（メタリックブルー）">
         <span class="gear-eyebrow mono">NEW ARRIVAL 12.16 / PRODUCED BY MIKAMI</span>
         <p class="gear-mikami">プロデュースは、ヘアセット講師のみかみ。解説動画の出演者本人です。</p>
-        <h3 class="gear-headline">スタイリングアイロン<wbr>SS-S01、<wbr>2026年12月16日発売。</h3>
+        <h3 class="gear-headline"><span class="gear-hl-chunk">スタイリングアイロン</span> <span class="gear-hl-chunk">SS-S01、</span><wbr><span class="gear-hl-chunk">2026年12月16日発売。</span></h3>
         <div class="iron-meta"><span class="iron-chip">¥15,400（税込）</span><span class="iron-chip">2026年12月16日発売</span><span class="iron-chip">販売元 STORiiY株式会社</span></div>
         <p class="gear-solution-text">プレミアムチタンプレート採用で、150°Cでもくっきり跡がつく設計。</p>
         <p class="gear-price-note">※仕上がりには、髪質や髪の状態により個人差があります。<br>※価格は掲載時点の税込価格です。最新の価格・販売条件は公式ページをご確認ください。</p>
@@ -2871,7 +3063,7 @@ let lastStyleName = "";
     const personal =!fromCatalog;
     document.getElementById("share-btn").classList.toggle("hidden", !personal);
     document.querySelectorAll(".reset-btn").forEach(b => { b.style.marginTop = ""; });
-    Array.from(document.querySelectorAll(".reset-btn")).filter(b => !b.classList.contains("hidden")).forEach((b, i) => { b.style.marginTop = i === 0 ? "72px" : "12px"; });
+    Array.from(document.querySelectorAll(".reset-btn")).filter(b => !b.classList.contains("hidden")).forEach((b, i) => { b.style.marginTop = i === 0 ? "32px" : "12px"; });
     const tempInfo = computeTemp();
 
     // ヘッダー＆スペック反映
