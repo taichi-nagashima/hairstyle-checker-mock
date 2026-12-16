@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A1430">
-  <meta name="description" content="7つの質問で、顔型・髪質・なりたい雰囲気に合うヘアスタイルとアイロンの使い方を提案する無料診断。SAIGEN SERIES の製品紹介（プロモーション）を含みます。">
+  <meta name="description" content="7つの質問で、顔型・髪質・なりたい雰囲気に合うヘアスタイルと実演動画・適正温度・ヘアアイテムを提案する無料診断。SAIGEN SERIES および KANTAN series の製品紹介（プロモーション）を含みます。">
   <meta property="og:title" content="SAIGEN SERIES｜PERSONAL IRON &amp; STYLING">
-  <meta property="og:description" content="7つの質問で、あなたに合うヘアスタイルとアイロンの使い方を診断します。">
+  <meta property="og:description" content="7つの質問で、あなたに合うヘアスタイル・実演動画・適正温度・ヘアアイテムを診断します（SAIGEN SERIES・KANTAN series のPRを含みます）。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://taichi-nagashima.github.io/hairstyle-checker/">
 <meta property="og:image" content="https://taichi-nagashima.github.io/hairstyle-checker/iron-main.jpg">
@@ -133,15 +133,51 @@
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       background: var(--bg-cobalt-deep);
+    }
+    #mock-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #mock-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transition: opacity .55s var(--ease);
+      background:
+        radial-gradient(60% 45% at 80% 0%, rgba(142, 166, 204, .20), transparent 60%),
+        radial-gradient(50% 40% at 10% 100%, rgba(198, 161, 91, .16), transparent 60%);
+    }
+    #mock-bg.quiz-active::before { opacity: 0; }
+    .mock-bg-quiz {
+      position: absolute;
+      inset: -24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .55s var(--ease);
+      animation: quizAurora 7s ease-in-out infinite alternate;
+      animation-play-state: paused;
+      background:
+        radial-gradient(58% 42% at 86% 6%, rgba(var(--qa, 142, 166, 204), .24), transparent 64%),
+        radial-gradient(62% 48% at 0% 58%, rgba(var(--qb, 198, 161, 91), .20), transparent 66%),
+        repeating-linear-gradient(115deg, transparent 0 46px, rgba(255, 255, 255, .026) 46px 47px);
+    }
+    #mock-bg.quiz-active .mock-bg-quiz { animation-play-state: running; }
+    #mock-bg.quiz-active .mock-bg-quiz.is-live { opacity: 1; }
+    @keyframes quizAurora {
+      from { transform: translateY(-10px) scale(1.02); }
+      to { transform: translateY(10px) scale(1.05); }
     }
 
     /* 見出し・ラベル・ボタン等の短文：句読点・括弧・<wbr>位置でのみ改行 */
     .start-title, .q-heading, .style-main-title, .im-title, .gear-headline, .pm-title, .pm-name, .pm-cand-name,
     .opt-title, .opt-desc, .v-tab-label, .temp-label, .cta-primary,
-    .yt-direct-btn > span:first-child, .pm-desc, .karte-mini li,
+    .pm-desc, .karte-mini li,
     details.minimal-acc summary, .catalog-card, .acc-content strong, .style-index-ja {
       word-break: keep-all;
       overflow-wrap: anywhere;
@@ -150,7 +186,7 @@
     @supports (word-break: auto-phrase) {
       body, .start-title, .q-heading, .style-main-title, .im-title, .gear-headline, .pm-title, .pm-name, .pm-cand-name,
       .opt-title, .opt-desc, .v-tab-label, .temp-label, .cta-primary,
-      .yt-direct-btn > span:first-child, .pm-desc, .karte-mini li,
+      .pm-desc, .karte-mini li,
       details.minimal-acc summary, .catalog-card, .acc-content strong, .style-index-ja {
         word-break: auto-phrase;
       }
@@ -357,7 +393,7 @@
       white-space: nowrap;
     }
 
-    /* 進捗：全幅6分割・角丸0・フラット金ゲージ */
+    /* 進捗：全幅7分割・角丸0・フラット金ゲージ */
     .step-segments {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -492,7 +528,7 @@
     }
     .opt-card:active { transform: scale(0.992); }
 
-    /* 選択済み：純白反転 × フラット金帯 × 濃紺チェック（180ms表示） */
+    /* 選択済み：純白反転 × フラット金帯 × 濃紺チェック（280ms表示） */
     .opt-card.selected {
       background: var(--white);
       border-color: var(--white);
@@ -632,6 +668,7 @@
       margin-top: 32px;
       animation: fadeIn .7s var(--ease-out);
     }
+    .has-kinetic .res-container { animation: none; }
 
     /* 全幅の背景帯（セクションごとの背景切替） */
     .editorial-box, .iron-master-module, .res-container > .pr-note, .pairing-module, .notes { position: relative; }
@@ -767,6 +804,7 @@
       margin: 0 calc(-1 * var(--gutter));
       border-top: 1px solid var(--w-line);
       border-bottom: 1px solid var(--w-line);
+      transition: border-color .32s var(--ease), color .32s var(--ease);
     }
     /* タブ：ピル型のセグメントコントロール（2分割） */
     .visual-tabs {
@@ -805,25 +843,6 @@
     .v-tab.active .v-tab-no { color: var(--gold-deep); }
     .v-tab-label { font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: 0.04em; white-space: nowrap; }
 
-    .blueprint-pane {
-      padding: 26px var(--gutter) 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      background-color: transparent;
-      background-image:
-        linear-gradient(rgba(142, 166, 204, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(142, 166, 204, 0.06) 1px, transparent 1px);
-      background-size: 24px 24px;
-      background-position: center;
-      animation: veilIn .5s var(--ease);
-    }
-
-
-
-    #diagram-caption { font-size: 10px; color: var(--w-58); white-space: nowrap; }
-
     .video-hero-caption {
       margin-top: 0;
       padding: 0 var(--gutter);
@@ -838,6 +857,7 @@
       position: relative;
       width: 100%;
       margin-top: 14px;
+      scroll-margin-top: calc(74px + env(safe-area-inset-top));
     }
     .photo-pane .yt-facade {
       position: relative;
@@ -979,6 +999,10 @@
       .temp-display { padding: 22px 24px; gap: 20px; }
       .temp-number { padding-left: 20px; }
     }
+    @media print {
+      .temp-number .visually-hidden { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+      .temp-number .temp-num-vis { display: none; }
+    }
 
     .safety-box {
       position: relative;
@@ -1005,73 +1029,6 @@
     .safety-box li { font-size: 12.5px; line-height: 1.8; color: var(--w-72); }
     .safety-box p { font-size: 12.5px; line-height: 1.8; color: var(--w-72); margin-top: 8px; }
     .flow-note { margin: 14px 0 4px; font-size: 12.5px; color: var(--w-72); }
-    .motion-steps {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 8px;
-      border-top: 1px solid var(--w-line);
-    }
-    .motion-steps li {
-      display: grid;
-      grid-template-columns: 52px 1fr;
-      align-items: baseline;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--w-line);
-      font-size: 14px;
-      line-height: 1.95;
-      color: var(--w-90);
-    }
-    .motion-steps .step-idx {
-      font-family: var(--f-display);
-      font-size: 24px;
-      font-weight: 200;
-      line-height: 1;
-      letter-spacing: 0;
-      color: var(--gold);
-      border: 0;
-      padding: 0;
-      margin: 0;
-    }
-
-    .yt-direct-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      width: 100%;
-      min-height: 62px;
-      padding: 10px 10px 10px 26px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--w-line-strong);
-      border-radius: var(--r-pill);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.6;
-      letter-spacing: 0.05em;
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color .22s var(--ease), border-color .22s var(--ease), transform .16s var(--ease);
-    }
-    @media (hover: hover) {
-      .yt-direct-btn:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.07); }
-      .yt-direct-btn:hover .ext-arrow { transform: translate(1px, -1px); }
-    }
-    .yt-direct-btn:active { background: rgba(255, 255, 255, 0.10); transform: scale(0.985); }
-    .yt-badge {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--navy);
-      background: var(--gold);
-      border-radius: var(--r-pill);
-      padding: 11px 16px 10px;
-      white-space: nowrap;
-    }
 
     /* PR表記（全箇所同一バッジ様式） */
     .pr-note {
@@ -1154,7 +1111,7 @@
       padding: 6px;
       background: var(--white);
       border: 1px solid rgba(25, 25, 25, 0.06);
-      border-radius: 12px;
+      border-radius: var(--r-card);
       object-fit: contain;
       display: block;
       margin: 0;
@@ -1260,10 +1217,25 @@
     }
     .pairing-module::before { background: var(--white); }
     .pm-head {
+      position: relative;
       padding: 0 0 18px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column-reverse;
       gap: 6px;
+    }
+    .pm-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: min(220px, 68%);
+      height: 1px;
+      background: linear-gradient(90deg, var(--ink) 0%, var(--gold-deep) 58%, transparent 100%);
+      opacity: 0.48;
+      transform: rotate(-1.5deg);
+      transform-origin: left center;
+      pointer-events: none;
     }
     .pm-kicker { font-size: 10px; color: var(--ink-3); white-space: nowrap; }
     .pm-title {
@@ -1304,6 +1276,14 @@
       flex: 1;
       min-width: 0;
     }
+    .pm-role-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 10px;
+      margin-bottom: 10px;
+    }
     .pm-role {
       display: block;
       font-size: 10px;
@@ -1313,6 +1293,27 @@
       margin-bottom: 10px;
       white-space: normal;
     }
+    .pm-role-row .pm-role { margin-bottom: 0; }
+    .pm-cat {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+    .pm-cat:empty { display: none; }
+    .pm-cand .pm-role { margin-bottom: 2px; }
+    .pm-cand .pm-cat { display: block; margin-bottom: 10px; }
+    .pm-tactile {
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      color: var(--gold-deep);
+      margin-bottom: 5px;
+    }
+    .pm-tactile:empty { display: none; }
     .pm-name {
       font-family: var(--f-sans);
       font-size: 17px;
@@ -1376,7 +1377,7 @@
       padding: 6px;
       background: var(--white);
       border: 1px solid rgba(25, 25, 25, 0.06);
-      border-radius: 12px;
+      border-radius: var(--r-card);
       object-fit: contain;
       display: block;
       margin: 2px auto 12px;
@@ -1459,8 +1460,17 @@
     .start-en { font-family: var(--f-label); font-size: 11px; font-weight: 400; letter-spacing: .34em; text-indent: .34em; color: var(--gold); margin: 0 0 12px; }
     .start-title {
       font-family: var(--f-sans); font-weight: 300;
-      font-size: clamp(34px, 9.5vw, 48px); line-height: 1.3; letter-spacing: .12em;
+      font-size: clamp(36px, 11vw, 56px); line-height: 1.05; letter-spacing: .02em;
+      white-space: nowrap;
       margin: 0 0 10px;
+      background: var(--gold-grad);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .start-title .ch {
+      display: inline-block;
+      transform-origin: 50% 100%;
       background: var(--gold-grad);
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -1510,6 +1520,8 @@
     .start-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
     .start-chip { font-size: 11px; color: var(--w-72); border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 7px 14px; white-space: nowrap; }
     .start-cta {
+      position: relative;
+      overflow: visible;
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
@@ -1529,6 +1541,19 @@
       cursor: pointer;
       box-shadow: var(--shadow-navy-sm);
       transition: background-color .24s var(--ease), transform .16s var(--ease), box-shadow .24s var(--ease);
+    }
+    .start-cta::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(198, 161, 91, .55);
+      animation: ctaRing 2.2s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ctaRing {
+      0% { transform: scale(.98); opacity: .9; }
+      100% { transform: scale(1.12); opacity: 0; }
     }
     .start-cta-text {
       flex: 1;
@@ -1882,8 +1907,11 @@
       .foot-links a:hover { color: var(--white); }
       .foot-links a:hover::after { background: var(--gold); }
     }
-    .foot-brand { display: flex; justify-content: space-between; width: 100%; padding-top: 10px; }
+    .foot-brand { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; width: 100%; padding-top: 10px; }
     .foot-brand span:first-child { color: var(--w-72); letter-spacing: .34em; }
+    @media (max-width: 480px) {
+      .foot-brand span:first-child { letter-spacing: .2em; }
+    }
 
     /* ---------- Catalog modal (dark) ---------- */
     .modal-backdrop {
@@ -2047,27 +2075,49 @@
     .res-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
     .res-chip { font-size: 11.5px; color: rgba(237, 239, 243, 0.66); border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 5px 11px; }
     .res-chip b { color: var(--mist); font-weight: 400; }
-    .flow-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 16px 0 2px; }
-    .flow-chips span { font-size: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 6px 12px; }
-    .flow-chips i { color: var(--gold); font-style: normal; font-size: 11px; }
     .safety-more-row { list-style: none; }
     .safety-more { background: none; border: 0; border-top: 1px solid var(--w-line); width: 100%; text-align: left; padding: 10px 0 2px; margin-top: 8px; font-size: 12.5px; color: var(--gold); cursor: pointer; min-height: 44px; font-family: inherit; }
     .iron-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
     .iron-chip { font-size: 11.5px; border: 1px solid var(--w-line); border-radius: var(--r-pill); padding: 5px 11px; }
-    .pm-price { font-size: 12px; line-height: 1.6; color: #5F5F5F; margin-top: 6px; letter-spacing: 0.02em; }
+    .pm-price { font-size: 12px; line-height: 1.6; color: var(--ink-3); margin-top: 6px; letter-spacing: 0.02em; }
     .pm-item .pm-price:empty { display: none; }
     .pm-specs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-    .pm-specs span { font-size: 10.5px; background: var(--white); color: #3F3F3F; border-radius: var(--r-pill); padding: 3px 8px; }
+    .pm-specs:empty { display: none; }
+    .pm-item .pm-specs { margin: 8px 0 2px; }
+    .pm-specs span { font-size: 10.5px; background: var(--white); color: var(--ink-2); border-radius: var(--r-pill); padding: 3px 8px; }
     #pane-recipe .pairing-module { padding-bottom: 0; }
-    /* fix56: 処方タブは白背景のパネルにし、モジュール本来の明色デザインで見せる */
-    #pane-recipe { background: var(--white); padding: 22px 16px 22px; }
+    /* fix56 + P1-3: 処方タブ時はステージ全体とタブを明色フリップ（暗室⇄朝の洗面台） */
+    .visual-stage.is-recipe {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .visual-stage.is-recipe .visual-tabs {
+      background: #F4F6F9;
+      border-color: var(--line);
+    }
+    .visual-stage.is-recipe .v-tab {
+      color: var(--ink-2);
+    }
+    .visual-stage.is-recipe .v-tab-no {
+      color: var(--gold-deep);
+    }
+    .visual-stage.is-recipe .v-tab.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .visual-stage.is-recipe .v-tab.active .v-tab-no {
+      color: var(--gold);
+    }
+    #pane-recipe { background: var(--white); padding: 6px 16px 22px; }
     @media (min-width: 440px) {
-      #pane-recipe { padding: 24px var(--gutter) 24px; }
+      #pane-recipe { padding: 8px var(--gutter) 24px; }
     }
     #pane-recipe .pairing-module::before { display: none; }
     #pane-recipe .pm-spray a { padding: 12px 0; display: inline-block; }
     #pane-recipe .pr-note { margin-bottom: 16px; }
     #pane-recipe .pm-name,
+    #pane-recipe .pm-tactile,
     #pane-recipe .pm-cand-name,
     #pane-recipe .pm-desc,
     #pane-recipe .pm-price,
@@ -2099,7 +2149,8 @@
       word-break: normal;
       overflow-wrap: break-word;
     }
-    #result-screen .reset-btn { font-size: 13.5px; min-height: 50px; }
+    #result-screen .reset-btn { font-size: 13.5px; font-weight: 400; letter-spacing: 0.08em; min-height: 50px; }
+    #result-screen #share-btn { font-weight: 500; }
     body:has(#result-screen:not(.hidden)) .site-foot {
       max-width: calc(560px - 2 * var(--gutter));
       width: calc(100% - 2 * var(--gutter));
@@ -2111,18 +2162,224 @@
       gap: 6px 12px;
     }
 
-    .video-list-head{font-size:12px;letter-spacing:.08em;margin:16px 0 8px;padding:0 var(--gutter);opacity:.75}
-    .video-list{display:flex;flex-direction:column;gap:8px;padding:0 var(--gutter) 18px}
-    .video-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 8px;color:inherit;cursor:pointer}
-    .video-card.active{border-color:#C6A15B;background:rgba(198,161,91,.12)}
-    .video-card img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:0 0 auto}
-    .video-card-body{flex:1;min-width:0}
-    .video-card-tag{display:inline-block;font-size:10px;letter-spacing:.06em;color:#C6A15B;border:1px solid rgba(198,161,91,.5);border-radius:999px;padding:1px 7px;margin-bottom:4px}
-    .video-card-title{display:block;font-size:13px;line-height:1.45;font-weight:500;word-break:normal;overflow-wrap:break-word;line-break:strict}
-    .video-card-note{display:block;font-size:11.5px;line-height:1.5;opacity:.72;margin-top:2px;word-break:normal;overflow-wrap:break-word;line-break:strict}
-    .video-card-meta{display:block;font-size:11px;line-height:1.5;opacity:.6;margin-top:6px;padding-right:108px}
-    .recipe-note{font-size:11.5px;line-height:1.6;color:#333;margin:0 0 10px}
-    .video-card-wrap{position:relative}.video-card-link{position:absolute;right:4px;bottom:1px;font-size:11px;line-height:1.5;color:#C6A15B;padding:18px 8px 10px;white-space:nowrap;text-underline-offset:3px}
+    .video-list-head { font-size: 11.5px; letter-spacing: .1em; margin: 18px 0 10px; padding: 0 var(--gutter); color: var(--w-58); }
+    .video-list { display: flex; flex-direction: column; gap: 10px; padding: 0 var(--gutter) 20px; }
+    .video-card-wrap { position: relative; }
+    .video-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      width: 100%;
+      text-align: left;
+      background: var(--glass);
+      border: 1px solid var(--w-line);
+      border-radius: var(--r-card);
+      padding: 12px 12px 34px 10px;
+      color: inherit;
+      cursor: pointer;
+      transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .16s var(--ease);
+    }
+    @media (hover: hover) {
+      .video-card:hover { border-color: var(--w-line-strong); background: rgba(255, 255, 255, 0.07); }
+    }
+    .video-card:active { transform: scale(0.985); }
+    .video-card.active { border-color: var(--gold); background: rgba(198, 161, 91, .12); }
+    .video-card img {
+      width: 96px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--r-machined);
+      border: 1px solid var(--w-line);
+      flex: 0 0 auto;
+      display: block;
+      margin-top: 2px;
+    }
+    .video-card-body { flex: 1; min-width: 0; }
+    .video-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .video-card-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: .06em;
+      color: var(--gold);
+      border: 1px solid rgba(198, 161, 91, .5);
+      border-radius: var(--r-pill);
+      padding: 1px 8px;
+      white-space: nowrap;
+    }
+    .video-card-dur {
+      font-family: var(--f-label);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: .08em;
+      font-variant-numeric: tabular-nums;
+      color: var(--w-56);
+      white-space: nowrap;
+    }
+    .video-card-note {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.48;
+      font-weight: 500;
+      color: var(--white);
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+    }
+    .video-card-title {
+      display: block;
+      font-size: 11px;
+      line-height: 1.45;
+      font-weight: 400;
+      color: var(--w-56);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .recipe-note { font-size: 11.5px; line-height: 1.6; color: var(--ink-2); margin: 0 0 10px; }
+    .video-card-link {
+      position: absolute;
+      right: 6px;
+      bottom: 2px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--gold);
+      padding: 6px 8px;
+      white-space: nowrap;
+      text-underline-offset: 3px;
+      transition: color .2s var(--ease);
+    }
+    @media (hover: hover) {
+      .video-card-link:hover { color: var(--gold-soft); }
+    }
+
+    /* ---------- Quiz: TILT -> LOCK stage (integrated) ---------- */
+    #quiz-screen { --qa: 142, 166, 204; --qb: 198, 161, 91; overflow: visible; }
+    #quiz-screen::before {
+      content: attr(data-ghost);
+      position: absolute;
+      top: -38px;
+      right: -14px;
+      z-index: -1;
+      font-family: var(--f-display);
+      font-size: clamp(180px, 52vw, 260px);
+      font-weight: 200;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(var(--qa), .20);
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+    #quiz-screen .quiz-meta { align-items: flex-end; }
+    #quiz-screen .quiz-step-group { align-items: baseline; }
+    #quiz-screen .q-num-tag {
+      background: none;
+      color: rgb(var(--qa));
+      font-family: var(--f-display);
+      font-size: clamp(30px, 9vw, 44px);
+      font-weight: 200;
+      letter-spacing: .02em;
+      padding: 0;
+      line-height: .9;
+    }
+    #quiz-screen .q-total { font-size: 15px; padding-bottom: 6px; }
+    #quiz-screen .q-category {
+      writing-mode: vertical-rl;
+      position: absolute;
+      right: -6px;
+      top: 150px;
+      font-size: 10px;
+      letter-spacing: .42em;
+      color: rgba(var(--qb), .75);
+    }
+    #quiz-screen .step-segments { gap: 6px; margin-top: 16px; }
+    #quiz-screen .seg { height: 6px; transform: skewX(-24deg); background: rgba(255, 255, 255, .12); }
+    #quiz-screen .seg.done { background: rgba(var(--qa), .55); opacity: 1; }
+    #quiz-screen .seg.active {
+      background: rgb(var(--qa));
+      opacity: 1;
+      box-shadow: 0 0 14px rgba(var(--qa), .85);
+      animation: segPulse 1s ease-in-out infinite alternate;
+    }
+    @keyframes segPulse {
+      from { filter: brightness(.85); }
+      to { filter: brightness(1.35); }
+    }
+    #quiz-screen .quiz-body { padding-top: 30px; }
+    #quiz-screen .q-heading {
+      font-size: clamp(30px, 8.6vw, 40px);
+      font-weight: 300;
+      line-height: 1.42;
+      letter-spacing: .03em;
+      margin-bottom: 30px;
+      max-width: 92%;
+    }
+    #quiz-screen .opt-list { gap: 16px; perspective: 900px; }
+    #quiz-screen .opt-card {
+      border-radius: var(--r-machined);
+      border: 1px solid rgba(var(--qb), .34);
+      background: linear-gradient(120deg, rgba(var(--qb), .16), rgba(8, 10, 18, .92) 58%);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .1);
+      will-change: transform, opacity;
+    }
+    #quiz-screen .opt-card::before { display: none; }
+    #quiz-screen .opt-card:not(.selected):hover {
+      border-color: rgba(var(--qa), .8);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, .55), 0 0 0 1px rgba(var(--qa), .35);
+    }
+    #quiz-screen .opt-list:not(.grid-2) .opt-card {
+      width: calc(100% - 14px);
+      grid-template-columns: 48px 1fr 28px;
+      min-height: 92px;
+      padding: 18px 20px 18px 18px;
+    }
+    #quiz-screen .opt-card:nth-child(odd) { transform: rotate(-1.15deg); margin-right: 14px; }
+    #quiz-screen .opt-card:nth-child(even) { transform: rotate(.95deg); margin-left: 14px; }
+    #quiz-screen .grid-2 .opt-card:nth-child(odd) { margin-right: 0; }
+    #quiz-screen .grid-2 .opt-card:nth-child(even) { margin-left: 0; }
+    #quiz-screen .opt-num {
+      font-family: var(--f-display);
+      font-size: 30px;
+      font-weight: 200;
+      color: rgba(var(--qa), .9);
+      border-right: none;
+    }
+    #quiz-screen .opt-list:not(.grid-2) .opt-num { padding-right: 0; }
+    #quiz-screen .opt-title { font-size: 17px; }
+    #quiz-screen .opt-desc { font-size: 12.5px; }
+    #quiz-screen .opt-card.selected {
+      background: linear-gradient(115deg, #fbe7a6, #d7b062 55%, #b58f49);
+      border-color: rgb(var(--qa));
+      transform: rotate(0) scale(1.035);
+      box-shadow: 0 22px 44px rgba(var(--qa), .38);
+      z-index: 3;
+    }
+    #quiz-screen .opt-card.selected .opt-title { color: #191307; }
+    #quiz-screen .opt-card.selected .opt-desc { color: #241c0a; }
+    #quiz-screen .opt-card.selected .opt-num { color: #191307; }
+    #quiz-screen .opt-list.answered .opt-card:not(.selected) { opacity: .34; filter: saturate(.4); }
+    #quiz-screen .q-back-btn { margin-top: 26px; }
+    @media (max-width: 480px) {
+      #quiz-screen { margin-top: 30px; }
+      #quiz-screen .q-category { writing-mode: horizontal-tb; position: static; letter-spacing: .22em; }
+      #quiz-screen .quiz-body { padding-top: 20px; }
+      #quiz-screen .q-heading { font-size: clamp(26px, 7.6vw, 34px); margin-bottom: 22px; }
+      #quiz-screen .opt-list:not(.grid-2) .opt-card { width: calc(100% - 8px); grid-template-columns: 38px 1fr 26px; padding: 15px 14px; }
+      #quiz-screen .opt-card:nth-child(odd) { margin-right: 8px; }
+      #quiz-screen .opt-card:nth-child(even) { margin-left: 8px; }
+      #quiz-screen .opt-num { font-size: 24px; }
+      #quiz-screen .opt-card.selected { transform: rotate(0) scale(1.02); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mock-bg-quiz, #quiz-screen .seg.active, .start-cta::after { animation: none; }
+      #quiz-screen .opt-card,
+      #quiz-screen .opt-card:nth-child(odd),
+      #quiz-screen .opt-card:nth-child(even),
+      #quiz-screen .opt-card.selected { transform: none; margin-left: 0; margin-right: 0; }
+    }
 </style>
 </head>
 <body ontouchstart="">
@@ -2207,7 +2464,7 @@
       <div class="stage-cross" aria-hidden="true">&times;</div>
       <img class="start-iron" src="iron-float.png" alt="SAIGEN SERIES スタイリングアイロン SS-S01" width="531" height="482" onerror="this.style.display='none'">
     </div>
-    <p class="start-lead">みかみ監修。<br>7つの質問で、似合うスタイル・温度・ワックスが分かります。</p>
+    <p class="start-lead">みかみ監修。<br>7つの質問で、似合うスタイル・選べる動画・適正温度とアイテムが分かります。</p>
     <button type="button" class="start-cta" onclick="startQuiz()">
       <span class="start-cta-text">診断をはじめる</span>
       <span class="circle-arrow" aria-hidden="true">
@@ -2267,7 +2524,7 @@
         </div>
         <div class="spec-cell">
           <span class="spec-label">FINISH</span>
-          <div id="spec-time" class="spec-val">4 MIN</div>
+          <div id="spec-time" class="spec-val">—</div>
         </div>
         <div class="spec-cell spec-cell--full">
           <span class="spec-label">LENGTH（必要な長さ）</span>
@@ -2286,7 +2543,7 @@
           <button id="tab-recipe" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-recipe" onclick="switchVisualTab('recipe')"><span class="v-tab-no mono">02</span><span class="v-tab-label">処方</span></button>
         </div>
 
-        <p id="video-hero-caption" class="video-hero-caption"><strong>好きなスタイリングを選んで再現しよう</strong>　みかみ本人の実演動画です。気になる仕上がりを選んで、細かなアイロンの動きを確認できます。</p>
+        <p id="video-hero-caption" class="video-hero-caption"><strong>好きなスタイリングを選んで再現しよう</strong>　下の写真または動画リストをタップすると、みかみ本人の実演を再生できます。</p>
 
 
         <!-- タブ1: YouTube実演プレビュー -->
@@ -2294,7 +2551,7 @@
           <button id="yt-facade" class="yt-facade" onclick="playVideo()" aria-label="完成形の実演動画を再生する">
             <img id="yt-thumb" alt="完成形イメージ">
           </button>
-          <iframe id="yt-iframe" class="hidden" title="解説動画（YouTube）" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe id="yt-iframe" class="hidden" tabindex="-1" title="解説動画（YouTube）" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           <p class="video-list-head">この髪型の動画から選ぶ</p>
           <div id="video-list" class="video-list"></div>
         </div>
@@ -2312,12 +2569,17 @@
       <div class="pm-grid">
         <div class="pm-item">
           <div class="pm-item-top">
-            <span class="pm-role mono">01 / BEFORE IRON</span>
+            <div class="pm-role-row">
+              <span class="pm-role mono">01 / BEFORE IRON</span>
+              <span id="wax-base-cat" class="pm-cat mono"></span>
+            </div>
             <div class="pm-item-body">
               <img id="wax-base-img" class="pm-img" width="112" height="112" loading="lazy" decoding="async" alt="">
               <div class="pm-item-info">
                 <div id="wax-base-name" class="pm-name"></div>
+                <p id="wax-base-tactile" class="pm-tactile"></p>
                 <p id="wax-base-desc" class="pm-desc"></p>
+                <div id="wax-base-specs" class="pm-specs"></div>
                 <div id="wax-base-price" class="pm-price"></div>
               </div>
             </div>
@@ -2326,12 +2588,17 @@
         </div>
         <div class="pm-item">
           <div class="pm-item-top">
-            <span class="pm-role mono">02 / FINISH STYLING</span>
+            <div class="pm-role-row">
+              <span class="pm-role mono">02 / FINISH STYLING</span>
+              <span id="wax-main-cat" class="pm-cat mono"></span>
+            </div>
             <div class="pm-item-body">
               <img id="wax-main-img" class="pm-img" width="112" height="112" loading="lazy" decoding="async" alt="">
               <div class="pm-item-info">
                 <div id="wax-main-name" class="pm-name"></div>
+                <p id="wax-main-tactile" class="pm-tactile"></p>
                 <p id="wax-main-desc" class="pm-desc"></p>
+                <div id="wax-main-specs" class="pm-specs"></div>
                 <div id="wax-main-price" class="pm-price"></div>
               </div>
             </div>
@@ -2347,6 +2614,7 @@
         <div class="pm-cand-grid">
           <div class="pm-cand">
             <span class="pm-role mono">KEEP / キープ重視</span>
+            <span id="wax-keep-cat" class="pm-cat mono"></span>
             <img id="wax-keep-img" class="pm-cand-img" width="96" height="96" loading="lazy" decoding="async" alt="">
             <div id="wax-keep-name" class="pm-cand-name"></div>
             <p id="wax-keep-desc" class="pm-desc"></p>
@@ -2358,6 +2626,7 @@
           </div>
           <div class="pm-cand">
             <span class="pm-role mono">TEXTURE / 質感チェンジ</span>
+            <span id="wax-sub-cat" class="pm-cat mono"></span>
             <img id="wax-sub-img" class="pm-cand-img" width="96" height="96" loading="lazy" decoding="async" alt="">
             <div id="wax-sub-name" class="pm-cand-name"></div>
             <p id="wax-sub-desc" class="pm-desc"></p>
@@ -2409,12 +2678,6 @@
           </ul>
           <p id="safety-beginner" class="hidden">初めての方は、まず電源を切った状態でアイロンの動きを練習してから始めるのがおすすめです。</p>
         </div>
-
-
-        <a id="res-yt-link" href="#" target="_blank" rel="noopener" class="yt-direct-btn hidden">
-          <span>YouTubeアプリで<wbr>解説動画を<wbr>フル視聴する</span>
-          <span class="yt-badge mono">▶︎ WATCH <span class="ext-arrow" aria-hidden="true">↗︎</span></span>
-        </a>
       </div>
 
       <p class="pr-note">
@@ -2422,18 +2685,18 @@
         <span>以下では、SAIGEN SERIES の製品を紹介しています。</span>
       </p>
 
-      <!-- 新作アイロン案内エリア（発売後に販売導線へ差し替え） -->
+      <!-- SS-S01 製品案内エリア（好評発売中） -->
       <div class="iron-product-box">
         <img class="gear-img" src="iron-card.jpg" width="730" height="553" loading="lazy" decoding="async" onerror="this.classList.add('hidden')" alt="SAIGEN SERIES スタイリングアイロン SS-S01（メタリックブルー）">
-        <span class="gear-eyebrow mono">NEW ARRIVAL 12.16 / PRODUCED BY MIKAMI</span>
+        <span class="gear-eyebrow mono">NOW ON SALE / PRODUCED BY MIKAMI</span>
         <p class="gear-mikami">プロデュースは、ヘアセット講師のみかみ。解説動画の出演者本人です。</p>
-        <h3 class="gear-headline"><span class="gear-hl-chunk">スタイリングアイロン</span> <span class="gear-hl-chunk">SS-S01、</span><wbr><span class="gear-hl-chunk">2026年12月16日発売。</span></h3>
-        <div class="iron-meta"><span class="iron-chip">¥15,400（税込）</span><span class="iron-chip">2026年12月16日発売</span><span class="iron-chip">販売元 STORiiY株式会社</span></div>
+        <h3 class="gear-headline"><span class="gear-hl-chunk">スタイリングアイロン</span> <span class="gear-hl-chunk">SS-S01</span></h3>
+        <div class="iron-meta"><span class="iron-chip">¥15,400（税込）</span><span class="iron-chip">好評発売中</span><span class="iron-chip">販売元 STORiiY株式会社</span></div>
         <p class="gear-solution-text">プレミアムチタンプレート採用で、150°Cでもくっきり跡がつく設計。</p>
         <p class="gear-price-note">※仕上がりには、髪質や髪の状態により個人差があります。<br>※価格は掲載時点の税込価格です。最新の価格・販売条件は公式ページをご確認ください。</p>
 
         <a class="cta-primary" href="https://saigenseries.com/shop/pages/product" target="_blank" rel="noopener">
-          <span>製品ページを見る（2026年12月16日発売）</span>
+          <span>SS-S01 製品ページを見る</span>
           <span class="ext-arrow" aria-hidden="true">↗︎</span>
         </a>
       </div>
@@ -2464,7 +2727,7 @@
       <span class="back-ico" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M6 3.5L2.5 7L6 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
       <span class="reset-btn-label">自分の診断結果に戻る</span>
     </button>
-    <button class="reset-btn reset-btn--nav en" onclick="restartQuiz()">
+    <button class="reset-btn reset-btn--nav" onclick="restartQuiz()">
       <span class="back-ico" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M6 3.5L2.5 7L6 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
       <span class="reset-btn-label" id="diag-again-label">もう一度診断する</span>
     </button>
@@ -2485,7 +2748,7 @@
     <a href="./legal.html#disclaimer">免責事項</a>
   </nav>
   <div class="foot-brand mono">
-    <span>SAIGEN SERIES</span>
+    <span>SAIGEN SERIES × KANTAN SERIES</span>
     <span>Personal Iron &amp; Styling</span>
   </div>
 </footer>
@@ -2514,7 +2777,6 @@
       lengthGuide: "前髪は目〜鼻にかかる長さ",
       heroImage: "assets/hero-centerPart.jpg",
       diff: "★☆☆",
-      time: "4 MIN",
       desc: "おでこを見せつつ顔周りにS字の毛流れを作る、清潔感と色気を両立した王道スタイル。手首を返さない「内巻きスルー」だけで、後ろへ流れるような仕上がりを目指せます。",
       ironTitle: "「内巻きで作る毛流れ」＆「冷ます時に流す」",
       videos: [
@@ -2525,13 +2787,8 @@
         { id: "8TrdR_gpb08", title: "【夏ヘア】誰でもできるオールバック風のセンターパートの作り方を完全解説。", tag: "オールバック風", note: "おでこをしっかり見せて後ろへ流す", duration: "21:32" },
         { id: "gmojxM0yDGY", title: "【今絶対に押さえるべき】ナチュラル韓国ヘアセットの仕方をプロが簡単解説【センターパート】", tag: "韓国風", note: "ナチュラル韓国風の全工程", duration: "14:59" }
       ],
-      steps: [
-        "根元から濡らし、{base}をなじませてから、眉頭の延長線を目安に分け目を作る。ドライヤーで分け目から乾かし、毛先が後ろへ流れるベースを作る（形は冷める時につくので、流したい方向に向けたまま冷ます）",
-        "髪が完全に乾いた状態で、アイロンは太めの束を取り、頭皮から少し離して横から内巻きで少し斜めに挟む。中間あたりから挟んで前に持っていくと、毛流れが後ろへ流れる。下の段から、表面だけでなく段ごとに取る",
-        "冷める時に後ろへ流れるよう手で整える。仕上げは{main}を少量。つけすぎると清潔感が下がるので少量で"
-      ],
       mainWax: { name: "ニュアンス", desc: "センターパート専用に作られたバーム。ジェルのような質感で、毛流れのニュアンスを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
-      keepWax: { name: "うるたば", desc: "公式の位置づけは「タイトセンターパート」。セット力4/5・ツヤ3/5のマット系ワックスで、タイトに決めて長く持たせたい日に。", url: "https://kantanseries.com/urutaba/" },
+      keepWax: { name: "うるたば", desc: "タイトに決めて崩れにくくキープしたい日に。セット力4/5・ツヤ3/5のマット系ワックス。", url: "https://kantanseries.com/urutaba/" },
       subWax: { name: "うるつや", desc: "動きをつけたい時に表面へ足すワックス。ウェットなツヤと束感が出ます。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪目〜鼻下のセンターパートベース。耳裏が膨らまないようツーブロック＆毛量調整。"
     },
@@ -2542,7 +2799,6 @@
       finish: "柔らかツヤ・Cカール",
       lengthGuide: "前髪は目にかかる長さ",
       diff: "★☆☆",
-      time: "",
       desc: "おでこを少しだけ覗かせ、前髪をCカールで流す韓国風スタイル。全開に抵抗がある人でも、軽さと清潔感を出しやすい前髪です。",
       ironTitle: "前髪を少し覗かせるCカール",
       videos: [
@@ -2552,11 +2808,6 @@
         { id: "ZvACJh9ymVk", title: "【雨の日でも崩れない】最高にちょうど良いコンマバングの作り方を簡単解説！", tag: "崩れにくい", note: "湿気でも前髪が崩れにくい作り方", duration: "19:30" },
         { id: "L6UA3GgHcfc", title: "【10分セット】最速でカッコよく！無造作コンマバングの作り方を徹底解説！！【ノーカット】", tag: "無造作", note: "動きのある無造作コンマバング", duration: "16:41" },
         { id: "u3i1IYRoRTs", title: "【男は絶対見て】女の子が100％沼るメガネに合うコンマバングの作り方を徹底解説！", tag: "メガネ向け", note: "メガネと前髪が干渉しないバランス", duration: "18:03" }
-      ],
-      steps: [
-        "根元から濡らし、{base}をなじませてから分け目を作る。ドライヤーで根元を起こしながら乾かし、前髪が自然に落ちるベースを作る",
-        "完全に乾いた状態で、アイロンで前髪と顔周りに軽くカールをつけ、おでこが少し覗く形に整える（細かな動かし方は上の動画を参照）",
-        "仕上げは{main}を少量。つけすぎず、毛流れとツヤを整える程度に"
       ],
       mainWax: { name: "ニュアンス", desc: "韓国コンマバング等に向けたバーム。自然な毛流れとツヤを出しやすい仕上がりに。", url: "https://kantanseries.com/nuance/" },
       keepWax: { name: "うるたば", desc: "セット力4/5・ツヤ3/5のマット系ワックスで、形を決めて長く持たせたい日に。", url: "https://kantanseries.com/urutaba/" },
@@ -2571,7 +2822,6 @@
       lengthGuide: "前髪は目にかかる長さ",
       heroImage: "assets/hero-shadowMash.jpg",
       diff: "★☆☆",
-      time: "5 MIN",
       desc: "波打ちなどの難しい技術を使わず、「外ハネ」をランダムに入れて散らすだけで空気感が出るトレンドマッシュ。アイロン初心者でも取り入れやすい動きです。",
       ironTitle: "毛先だけ外へ散らす「外ハネ散らし」",
       videos: [
@@ -2582,14 +2832,8 @@
         { id: "mHLJYPTOm3Y", title: "【上級者向け】日本一かっこいい無造作マッシュの作り方を徹底解説！！", tag: "上級者向け", note: "立体感重視の上級者向け無造作", duration: "18:27" },
         { id: "xPQ_9pjVFs4", title: "【横顔が盛れる】隣の女の子が惚れてしまう無造作マッシュのヘアセットを徹底解説！", tag: "横顔重視", note: "サイド・後頭部シルエットまで整える", duration: "25:35" }
       ],
-      steps: [
-        "{base}を全体になじませ、完全に乾かしてから始める。乾いた髪を手でスライスしてダッカールで止め、下の段から始める（上から入れると下の段に届かずムラになる）",
-        "頭皮から少し離して根元から引きながら、毛先だけをすっと外へ散らす。グリッと曲げず、引く程度で。冷める時に形がつくので、冷める時にしっかり散らす",
-        "上の段は中間で軽く曲げて散らすと、毛先がいろいろな方向に動いて空気感が出る。前髪は強く巻くと戻せないので、毛先だけ軽く外ハネに",
-        "仕上げは{main}を少量とり、毛先を中心に散らすようになじませる。つけすぎると重くなるので、少量から足していく"
-      ],
       mainWax: { name: "ゆるたば", desc: "セット力4/5・ツヤ2/5のマットワックス。ゆるい束感のラウンドマッシュ向けです。", url: "https://kantanseries.com/yurutaba/" },
-      keepWax: { name: "ふわもち", desc: "束感とキープ力が欲しい日に。メインと混ぜて使うこともできます（動画での紹介どおり）。", url: "https://kantanseries.com/fuwamochi/" },
+      keepWax: { name: "ふわもち", desc: "束感とキープ力が欲しい日に。マットなクレイ質感で、メインと混ぜて使うこともできます。", url: "https://kantanseries.com/fuwamochi/" },
       subWax: { name: "うるつや", desc: "ツヤのあるウェットな質感に変えたい日に。マットな本命と対照的な仕上がりになります。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "目元ギリギリのラウンドマッシュベース。外ハネが動くよう表面にレイヤーを入れる。"
     },
@@ -2600,7 +2844,6 @@
       finish: "軽め・透け感",
       lengthGuide: "前髪は眉〜目にかかる長さ",
       diff: "★☆☆",
-      time: "",
       desc: "前髪に透け感を残して軽く見せるマッシュ。おでこを少し覗かせることで、重くならず清潔感のある印象になります。",
       ironTitle: "前髪に透け感を残す軽い仕上げ",
       videos: [
@@ -2609,11 +2852,6 @@
         { id: "EIQHR21n780", title: "【完全再現】山田涼介さん風のナチュラルシースルーマッシュの作り方徹底解説！", tag: "ナチュラル", note: "爽やかな透け感のキレイめ系", duration: "18:54" },
         { id: "03QC31N9ZLU", title: "【新学期】周りと差別化確定するワックスなしシースルーダウンバングの作り方を徹底解説！", tag: "ワックスなし", note: "セット感控えめ派・学生向け", duration: "24:20" },
         { id: "DKlKFjRW5wo", title: "【悪用厳禁】彼氏持ちの女の子も惚れちゃう無造作シースルーマッシュを簡単解説！", tag: "無造作", note: "透け感に無造作な動きを足す", duration: "24:09" }
-      ],
-      steps: [
-        "{base}をなじませ、ドライヤーで根元を起こしながら完全に乾かす。前髪は重く落とさず、軽さが残るベースを作る",
-        "完全に乾いた状態で、アイロンで前髪と顔周りの形を整え、おでこが少し透けて見えるバランスにする（細かな動かし方は上の動画を参照）",
-        "仕上げは{main}を少量。重くならないよう、毛先を中心に軽くなじませる"
       ],
       mainWax: { name: "うるつや", desc: "ウェットなツヤのワックス。軽い透け感と束感を出しやすい仕上がりに。", url: "https://kantanseries.com/urutsuya/" },
       keepWax: { name: "ふわもち", desc: "マットワックスで、形をしっかりキープしたい日に。", url: "https://kantanseries.com/fuwamochi/" },
@@ -2628,7 +2866,6 @@
       lengthGuide: "前髪は短めでOK",
       heroImage: "assets/hero-upBang.jpg",
       diff: "★☆☆",
-      time: "3 MIN",
       desc: "前髪を立ち上げておでこを見せることで、誠実さ・男らしさ・清潔感を高めるショートスタイル。オンオフ問わず取り入れやすい印象です。",
       ironTitle: "崩れにくい「前髪90度立ち上げ」",
       videos: [
@@ -2639,15 +2876,9 @@
         { id: "YmH3MOmtYOo", title: "【初心者セット】アイロンなしで作れる簡単アップバングの作り方徹底解説", tag: "アイロンなし", note: "道具を最小限にしたい人向け", duration: "15:36" },
         { id: "Y7I5CPq3ylg", title: "【でこ広改善】前髪を上げすぎない無造作アップバングの作り方徹底解説！！", tag: "上げすぎない", note: "おでこ全開に抵抗がある人向け", duration: "19:50" }
       ],
-      steps: [
-        "根元から濡らし、眉頭の延長線を目安に分け目（6:4が目安）を作る。ドライヤー前に{base}を中間・毛先につける",
-        "分け目だけ先に乾かして固定する。次に4本指（グッドの手）で前髪を包んで90度上に持ち上げ、ドライヤーを当てて冷めるまで待つ",
-        "髪が完全に乾いた状態で、アイロンを縦に入れ、頭皮から少し離して前髪の根元に熱を当て、冷ます。2段目も同じようにすると、上の段の重みで潰れにくくなる",
-        "仕上げの{main}は分け目から、根元にグッと押し込むようにつける。仕上げのスプレーは直接かけず、手になじませてから根元だけにつける（直接かけると頭皮の負担になるため）"
-      ],
       mainWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。立ち上げた前髪をしっかりキープします。", url: "https://kantanseries.com/concre/" },
       keepWax: { name: "ふわもち", desc: "コンクリより軽い付け心地で、立ち上げをしっかりキープしたい日に。マットワックス。", url: "https://kantanseries.com/fuwamochi/" },
-      subWax: { name: "うるつや", desc: "動画でも使われているツヤ系ワックス。ツヤのある仕上がりに変えたい日に。", url: "https://kantanseries.com/urutsuya/" },
+      subWax: { name: "うるつや", desc: "ウェットなツヤと束感のワックス。ツヤのある仕上がりに変えたい日に。", url: "https://kantanseries.com/urutsuya/" },
       karteCut: "前髪が立ち上がりやすいショートレイヤーベース。サイドはツーブロックでタイトに。"
     },
     waveMash: {
@@ -2658,7 +2889,6 @@
       lengthGuide: "前髪は目にかかる長さ",
       heroImage: "assets/hero-waveMash.jpg",
       diff: "★★☆",
-      time: "6 MIN",
       desc: "アイロンを「内・外・内・外」と交互に返して均一なウェーブを作る、メンズセットの王道スタイル。平面的な直毛でも立体感を出しやすいスタイルです。",
       ironTitle: "交互に返す「波打ちウェーブ」",
       videos: [
@@ -2668,11 +2898,6 @@
         { id: "_X-oU94Grag", title: "【波打ち ヘアアイロン】誰でも120％上手くなるアイロンで波打ちをする方法を完全解説！", tag: "基本テク", note: "横・縦波打ちの両対応", duration: "22:07" },
         { id: "I1JPM2YlUUA", title: "【ヘアセット メンズ】前髪も動かして作る縦波打ち無造作マッシュの仕方とコツを完全攻略！", tag: "縦波打ち", note: "前髪までしっかり動きを出す", duration: "12:44" },
         { id: "gR5DoMcXhBE", title: "【パーマ再現】今流行りの\"波巻きパーマ\"をヘアアイロンで簡単に完全再現する方法！", tag: "波巻きパーマ風", note: "パーマなしで波巻き質感を再現", duration: "13:05" }
-      ],
-      steps: [
-        "{base}をなじませ、ドライヤーで土台を作った状態から始める。まず前髪のくせを、力を入れず軽くスッと伸ばす（くせが強い人はここをしっかり伸ばす）",
-        "髪が完全に乾いた状態で、アイロンを横に持ち、ダッカールで下の段から取りながら、頭皮から少し離した根元から「内・外・内・外」と手首を回して毛先へ進む（横波打ち）。波の回数は長さに合わせて3〜5回、2段目は最後を「外」で終わらせる",
-        "入れたカールは手でほぐしてしっかり散らす（散らさないと形が決まらない）。仕上げは{main}を後ろ→前の順に、握る・揉むように馴染ませ、出っ張る部分を潰して、ひし形のシルエットを意識して整える"
       ],
       mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。波打ちの空気感と束感を仕上げます。", url: "https://kantanseries.com/fuwamochi/" },
       keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。波打ちをしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
@@ -2687,7 +2912,6 @@
       lengthGuide: "前髪は目にかかる長さ",
       heroImage: "assets/hero-spiralMash.jpg",
       diff: "★★★",
-      time: "7 MIN",
       desc: "アイロンを縦に入れ、力を入れず左右交互に倒しながら抜く、緩く柔らかい縦落ちカール。強く入れすぎないのがコツの、上級者見えスタイルです。",
       ironTitle: "縦に入れて左右に倒す「スパイラル」",
       videos: [
@@ -2698,12 +2922,7 @@
         { id: "TIg6afwbdBE", title: "【無造作ヘア】2024年最新！スパイラルを使った春におすすめの女子ウケ抜群マッシュの作り方", tag: "ゆるめ", note: "強すぎない柔らかなスパイラル", duration: "18:02" },
         { id: "XQudKtG84gA", title: "【冬の定番】スパイラルで作るかっこよすぎる無造作マッシュの作り方徹底解説！！", tag: "王道", note: "しっかり立体感を出したい人向け", duration: "14:15" }
       ],
-      steps: [
-        "{base}をなじませ、完全に乾かしてから始める。ダッカールで分け取り、アイロンを縦に入れて、頭皮から少し離して根元を挟み、そのままスーッと倒す。力を入れすぎないのが大事（強く曲げると螺旋状に固まって扱いづらくなる）",
-        "手首を返しながら毛先に向かって抜いていく。次の束は逆方向に倒し、前・後ろへ交互に倒していく（左右交互の動き）。スパイラルは1回通せば完結するので、緩く入れることを意識する",
-        "前髪は根元から入れると上がりすぎるので、中間・毛先あたりから入れる。仕上げは{main}（マット系ワックス）を揉み込んでカールを立たせ、スプレーもマット系で仕上げる（ツヤ系はワンカールが消えやすい）"
-      ],
-      mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを残しやすい質感で、動画の仕上げでも使用。", url: "https://kantanseries.com/fuwamochi/" },
+      mainWax: { name: "ふわもち", desc: "クレイ質感のマットワックス。アイロンのカールを残しやすく、空気感のある立体束感に仕上げます。", url: "https://kantanseries.com/fuwamochi/" },
       keepWax: { name: "コンクリ", desc: "シリーズ最強のセット力のクレイワックス。カールをしっかり残して、長く持たせたい日に。", url: "https://kantanseries.com/concre/" },
       subWax: { name: "うるたば", desc: "束感を際立たせ、質感を変えたい日に。マット寄りの質感（セット力4/5・ツヤ3/5）。", url: "https://kantanseries.com/urutaba/" },
       karteCut: "重めマッシュベース。スパイラルで巻いた時に目元へ落ちる長さを計算してカット。"
@@ -2744,8 +2963,8 @@
       options: [
         { label: "キレイめ・韓国・大人モード", desc: "シャツやスラックスに合う、色気と清潔感のある毛流れ", value: "clean" },
         { label: "ナチュラル・ゆるめトレンド", desc: "作り込みすぎない、ふわっと空気感のある無造作ヘア", value: "casual" },
-        { label: "王道モテ・立体束感スタイル", desc: "立体的なウェーブと束感でシルエットを綺麗に見せたい", value: "wave" },
-        { label: "ストリート・古着・パーマ風", desc: "縦落ちのスパイラルカールで圧倒的なこなれ感を出したい", value: "street" },
+        { label: "立体ウェーブ・王道束感", desc: "立体的なウェーブと束感でシルエットを綺麗に見せたい", value: "wave" },
+        { label: "ストリート・古着・パーマ風", desc: "縦落ちのスパイラルカールでこなれた動きを出したい", value: "street" },
         { label: "爽やか・ビジネス・誠実", desc: "清潔感と男らしさで好印象に決めたい", value: "biz" }
       ]
     },
@@ -2788,9 +3007,9 @@
       key: "damage",
       grid: false,
       options: [
-        { label: "ブリーチあり", desc: "ブリーチをしたことがある（現在の髪に残っている）。パーマ・縮毛矯正との併用もこちら", value: "bleach" },
-        { label: "カラーのみ", desc: "ブリーチ・パーマ・縮毛矯正はなし。カラーはしている", value: "color" },
-        { label: "パーマ・縮毛矯正", desc: "パーマや縮毛矯正をしている（カラーとの併用はこちら）", value: "perm" },
+        { label: "ブリーチあり（併用含む）", desc: "現在の髪にブリーチ履歴がある（パーマ・矯正併用も含む）", value: "bleach" },
+        { label: "カラーのみ", desc: "ブリーチ・パーマ・縮毛矯正なしでカラーのみ", value: "color" },
+        { label: "パーマ・縮毛矯正", desc: "パーマや縮毛矯正をしている（カラー併用含む）", value: "perm" },
         { label: "なし", desc: "カラー・ブリーチ・パーマなどはしていない", value: "none" }
       ]
     },
@@ -2901,7 +3120,7 @@
           } else {
             determineAndShowResult();
           }
-        }, 180);
+        }, 280);
       };
       container.appendChild(btn);
     });
@@ -2953,10 +3172,40 @@
     saratsuya: { name: "さらつや（ヘアオイル）", desc: "アイロン前の下地オイル。軽くまとまって、スタイリングの土台を作ります。", url: "https://kantanseries.com/saratsuya/", img: "kantan-saratsuya.png"}
   };
 
-  // 製品画像（公式サイトから取得し同梱）
+  // 製品画像・公式カテゴリ・触感一言（PRODUCTS-OFFICIAL.md 準拠。コンクリ価格は未記載維持）
   const firstSentence = (t) => { const i = (t || "").indexOf("。"); return i >= 0 ? t.slice(0, i + 1) : (t || ""); };
+  const waxCategories = {
+    "さらけあ": "HAIR MILK",
+    "さらつや": "HAIR OIL",
+    "ふわもち": "HAIR WAX〈MAT〉",
+    "うるつや": "HAIR WAX〈WET〉",
+    "ゆるたば": "HAIR WAX〈MAT〉",
+    "うるたば": "HAIR WAX〈MAT〉",
+    "ニュアンス": "HAIR BALM",
+    "コンクリ": "HAIR CLAY WAX〈MAT〉",
+    "かちっと": "HAIR SPRAY"
+  };
+  const waxTactile = {
+    "さらけあ": "さらっと指通り、熱から守る下地ミルク",
+    "さらつや": "さらりと軽く、ツヤの土台をつくるオイル",
+    "ふわもち": "ふわっと軽く、もちっと馴染むマットクレイ",
+    "うるつや": "うるおいとツヤ、扱いやすいウェット感",
+    "ゆるたば": "力を抜いた、絡みにくいセミマットなゆる束",
+    "うるたば": "ほどよいツヤと芯のある束感でしっかり再現",
+    "ニュアンス": "ジェルのように馴染む、大人の毛流れバーム",
+    "コンクリ": "シリーズ最強のセット力、崩れない硬質マット"
+  };
   const waxPrices = { "さらけあ": "¥2,420（税込）", "さらつや": "¥2,420（税込）", "ニュアンス": "¥2,200（税込）", "ふわもち": "¥1,980（税込）", "うるつや": "¥1,980（税込）", "ゆるたば": "¥1,980（税込）", "うるたば": "¥1,980（税込）", "かちっと": "¥1,980（税込）" };
-  const waxSpecs = { "ふわもち": ["マット系"], "うるつや": ["ウェットなツヤ"], "ゆるたば": ["セット力 4/5", "ツヤ 2/5", "マット系"], "うるたば": ["セット力 4/5", "ツヤ 3/5", "マット系"], "ニュアンス": ["セット力 3/5", "ツヤ 5/5"], "コンクリ": ["シリーズ最強のセット力", "マット系"] };
+  const waxSpecs = {
+    "さらけあ": ["ヒートプロテクト", "軽い仕上がり"],
+    "さらつや": ["軽さ 5/5", "サラサラ感 5/5"],
+    "ふわもち": ["マット系"],
+    "うるつや": ["ウェットなツヤ"],
+    "ゆるたば": ["セット力 4/5", "ツヤ 2/5", "マット系"],
+    "うるたば": ["セット力 4/5", "ツヤ 3/5", "マット系"],
+    "ニュアンス": ["セット力 3/5", "ツヤ 5/5"],
+    "コンクリ": ["シリーズ最強のセット力", "マット系"]
+  };
   const waxImages = { "ふわもち": "kantan-fuwamochi.png", "うるつや": "kantan-urutsuya.png", "ニュアンス": "kantan-nuance.png", "うるたば": "kantan-urutaba.png", "ゆるたば": "kantan-yurutaba.png", "コンクリ": "kantan-concre-trim.png", "かちっと": "kantan-kachitto.png" };
 let lastDiagnosisAnswers = null;
 let viewingStylePage = false;
@@ -2964,6 +3213,59 @@ let navStyleReturn = "start";
 let suppressNavPush = false;
 let navReady = false;
 let lastStyleName = "";
+let tempCountObserver = null;
+let tempCountRaf = null;
+
+  function cancelTempCountUp() {
+    if (tempCountObserver) { tempCountObserver.disconnect(); tempCountObserver = null; }
+    if (tempCountRaf) { cancelAnimationFrame(tempCountRaf); tempCountRaf = null; }
+  }
+  function armTempCountUp(tempEl, targetNum) {
+    cancelTempCountUp();
+    if (!tempEl) return;
+    if (isNaN(targetNum)) {
+      tempEl.removeAttribute("aria-label");
+      tempEl.textContent = "—";
+      return;
+    }
+    const finalText = `${targetNum}°C`;
+    tempEl.removeAttribute("aria-label");
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = 120;
+    if (reduced || targetNum <= start || !("IntersectionObserver" in window)) {
+      tempEl.textContent = finalText;
+      return;
+    }
+    tempEl.innerHTML = `<span class="visually-hidden">${finalText}</span><span class="temp-num-vis" aria-hidden="true">${start}°C</span>`;
+    const visEl = tempEl.querySelector(".temp-num-vis");
+    const runCount = () => {
+      const totalSteps = Math.max(1, Math.round((targetNum - start) / 5));
+      const duration = 480;
+      let t0 = null;
+      const stepFrame = (now) => {
+        if (t0 === null) t0 = now;
+        const progress = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const stepIdx = Math.min(totalSteps, Math.round(eased * totalSteps));
+        if (progress >= 1) {
+          tempEl.textContent = finalText;
+          tempCountRaf = null;
+        } else {
+          visEl.textContent = `${start + stepIdx * 5}°C`;
+          tempCountRaf = requestAnimationFrame(stepFrame);
+        }
+      };
+      tempCountRaf = requestAnimationFrame(stepFrame);
+    };
+    const targetBox = tempEl.closest(".temp-display") || tempEl;
+    tempCountObserver = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) {
+        if (tempCountObserver) { tempCountObserver.disconnect(); tempCountObserver = null; }
+        runCount();
+      }
+    }, { threshold: 0.3 });
+    tempCountObserver.observe(targetBox);
+  }
 
   // 温度: 太さ・硬さの基本温度を、ダメージ歴の上限でキャップする
   function computeTemp() {
@@ -3017,9 +3319,9 @@ let lastStyleName = "";
         notes.push("ご希望の雰囲気に最も近いスタイルです。");
       }
     } else if (pref.excluded === "beginner") {
-      notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から手順を確認してみてください。`);
+      notes.push(`ご希望の「${stylesDB[prefKey].name}」は難易度★★★で、初心者のうちは挫折しやすいスタイルです。まずは「${chosenName}」から始めて、慣れてきたら図鑑から動画を確認してみてください。`);
     } else if (beginner && pref.diffLevel === 2 && pref.delta > -45 && (scored.find(s => s.key === chosen) || {}).diffLevel === 1) {
-      notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、初心者のうちは難易度★★☆だと形が安定しにくいため、まずは「${chosenName}」を提案します。慣れてきたら、図鑑から「${stylesDB[prefKey].name}」の手順も確認してみてください。`);
+      notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、初心者のうちは難易度★★☆だと形が安定しにくいため、まずは「${chosenName}」を提案します。慣れてきたら、図鑑から「${stylesDB[prefKey].name}」の動画も確認してみてください。`);
     } else {
       const reason = faceFitReasons[`${answers.face.value}:${prefKey}`] || "顔型との相性を考慮した方が収まりやすい";
       notes.push(`ご希望の雰囲気では「${stylesDB[prefKey].name}」が近いのですが、${reason}ため、今回は「${chosenName}」を提案します。`);
@@ -3098,19 +3400,10 @@ let lastStyleName = "";
     // アイロン操作セクション
     document.getElementById("res-iron-title").textContent = "あなたの髪質に合うアイロン設定";
     document.getElementById("res-hair-type-label").textContent = personal? "あなたの髪質・ダメージ歴に合わせた目安温度": "温度は診断を受けると、あなたの髪質に合わせて算出されます";
-    document.getElementById("res-temp-large").textContent = personal? tempInfo.temp: "—";
+    armTempCountUp(document.getElementById("res-temp-large"), personal ? parseInt(tempInfo.temp, 10) : NaN);
 
-    const stepBaseName = personal? ((answers.damage.value!== "none" || answers.curl.value === "strong")? baseProducts.saracare.name: baseProducts.saratsuya.name): "下地アイテム（オイルまたはミルク）";
-    const stepsList = document.getElementById("res-motion-steps");
-    if (stepsList) stepsList.innerHTML = res.steps.map((st, i) => `
-      <li><span class="step-idx mono">0${i + 1}</span><span>${st.replaceAll("{base}", stepBaseName).replaceAll("{main}", res.mainWax.name)}</span></li>
-    `).join("");
-
-    document.getElementById("res-yt-link").href = "https://youtu.be/" + res.videos[0].id;
     const sb = document.getElementById("safety-beginner");
     if (sb) sb.classList.toggle("hidden", !(personal && answers.experience.value === "beginner"));
-
-    // 新作アイロンの案内（発売後に販売導線へ差し替え）
 
     // 診断の根拠・注意点
     const notesEl = document.getElementById("res-fit-notes");
@@ -3178,22 +3471,29 @@ let lastStyleName = "";
     // KANTAN series 2ステップ処方
     const needsCare = answers.damage.value!== "none" || answers.curl.value === "strong";
     const base = needsCare? baseProducts.saracare: baseProducts.saratsuya;
+    const baseKey = base.name.replace(/（[^）]*）/, "");
     const baseLink = document.getElementById("wax-base-url");
     const baseImg = document.getElementById("wax-base-img");
     if (personal) {
       baseImg.onerror = () => baseImg.classList.add("hidden");
       baseImg.src = base.img; baseImg.alt = base.name; baseImg.classList.remove("hidden");
-      document.getElementById("wax-base-name").textContent = base.name;
+      document.getElementById("wax-base-cat").textContent = waxCategories[baseKey] || "";
+      document.getElementById("wax-base-name").textContent = baseKey;
+      document.getElementById("wax-base-tactile").textContent = waxTactile[baseKey] || "";
       document.getElementById("wax-base-desc").textContent = base.desc;
-      document.getElementById("wax-base-price").textContent = waxPrices[base.name.replace(/（[^）]*）/, "")] || "";
+      document.getElementById("wax-base-specs").innerHTML = (waxSpecs[baseKey] || []).map(t => `<span>${t}</span>`).join("");
+      document.getElementById("wax-base-price").textContent = waxPrices[baseKey] || "";
       baseLink.target = "_blank";
       baseLink.href = base.url;
       baseLink.innerHTML = '<span>詳細を見る</span><span class="ext-arrow" aria-hidden="true">↗︎</span>';
       baseLink.onclick = null;
     } else {
       baseImg.classList.add("hidden");
+      document.getElementById("wax-base-cat").textContent = "";
       document.getElementById("wax-base-name").textContent = "診断で提案します";
+      document.getElementById("wax-base-tactile").textContent = "";
       document.getElementById("wax-base-desc").textContent = "下地アイテムは、診断を受けるとダメージ歴やくせに合わせて提案されます。";
+      document.getElementById("wax-base-specs").innerHTML = "";
       document.getElementById("wax-base-price").textContent = "";
       baseLink.removeAttribute("target");
       baseLink.href = "#";
@@ -3206,8 +3506,11 @@ let lastStyleName = "";
     mainImg.classList.remove("hidden");
     mainImg.src = waxImages[res.mainWax.name] || "";
     mainImg.alt = res.mainWax.name;
+    document.getElementById("wax-main-cat").textContent = waxCategories[res.mainWax.name] || "";
     document.getElementById("wax-main-name").textContent = res.mainWax.name;
+    document.getElementById("wax-main-tactile").textContent = waxTactile[res.mainWax.name] || "";
     document.getElementById("wax-main-desc").textContent = res.mainWax.desc;
+    document.getElementById("wax-main-specs").innerHTML = (waxSpecs[res.mainWax.name] || []).map(t => `<span>${t}</span>`).join("");
     document.getElementById("wax-main-price").textContent = waxPrices[res.mainWax.name] || "";
     document.getElementById("wax-main-url").href = res.mainWax.url;
 
@@ -3229,6 +3532,7 @@ let lastStyleName = "";
     keepImg.classList.remove("hidden");
     keepImg.src = waxImages[res.keepWax.name] || "";
     keepImg.alt = res.keepWax.name;
+    document.getElementById("wax-keep-cat").textContent = waxCategories[res.keepWax.name] || "";
     document.getElementById("wax-keep-name").textContent = res.keepWax.name;
     document.getElementById("wax-keep-desc").textContent = firstSentence(res.keepWax.desc);
     document.getElementById("wax-keep-specs").innerHTML = (waxSpecs[res.keepWax.name] || []).map(t => `<span>${t}</span>`).join("");
@@ -3240,6 +3544,7 @@ let lastStyleName = "";
     subImg.classList.remove("hidden");
     subImg.src = waxImages[res.subWax.name] || "";
     subImg.alt = res.subWax.name;
+    document.getElementById("wax-sub-cat").textContent = waxCategories[res.subWax.name] || "";
     document.getElementById("wax-sub-name").textContent = res.subWax.name;
     document.getElementById("wax-sub-desc").textContent = firstSentence(res.subWax.desc);
     document.getElementById("wax-sub-specs").innerHTML = (waxSpecs[res.subWax.name] || []).map(t => `<span>${t}</span>`).join("");
@@ -3257,6 +3562,7 @@ let lastStyleName = "";
       <li><strong>カット仕様</strong>${res.karteCut}</li>
     `;
 
+    if (typeof window.__animateResultIn === "function") window.__animateResultIn();
     window.scrollTo({ top: 0, behavior: "smooth"});
   }
   function renderVideoList(res, activeIdx) {
@@ -3265,10 +3571,12 @@ let lastStyleName = "";
       <div class="video-card-wrap"><button type="button" class="video-card${i === activeIdx ? " active" : ""}" onclick="selectVideo('${res.code}', ${i})" aria-pressed="${i === activeIdx}">
         <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <span class="video-card-body">
-          <span class="video-card-tag">${v.tag}</span>
-          <span class="video-card-title">${v.title}</span>
+          <span class="video-card-head">
+            <span class="video-card-tag">${v.tag}</span>
+            <span class="video-card-dur">${v.duration}</span>
+          </span>
           <span class="video-card-note">${v.note}</span>
-          <span class="video-card-meta">${v.duration}</span>
+          <span class="video-card-title">${v.title}</span>
         </span>
       </button>
       <a class="video-card-link" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">YouTubeで見る ↗︎</a>
@@ -3279,30 +3587,81 @@ let lastStyleName = "";
     ytThumb.onerror = () => { ytThumb.onerror = null; ytThumb.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; };
     ytThumb.src = activeIdx === 0 ? heroSrc(res) : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
     ytThumb.alt = `${res.name}の完成形イメージ`;
-    document.getElementById("yt-facade").dataset.videoId = v.id;
-    document.getElementById("yt-facade").classList.remove("hidden");
-    const ytIfr = document.getElementById("yt-iframe");
-    ytIfr.classList.add("hidden");
-    ytIfr.src = "about:blank";
+    const facade = document.getElementById("yt-facade");
+    facade.dataset.videoId = v.id;
+    facade.dataset.videoTitle = v.title;
+    facade.setAttribute("aria-label", `${v.title}（${v.duration}）を再生する`);
+    facade.classList.remove("hidden");
+    stopVideo();
     window.__currentStyleCode = res.code;
     window.__currentRes = res;
   }
+  function stopVideo() {
+    const ifr = document.getElementById("yt-iframe");
+    if (!ifr) return;
+    if (ifr.getAttribute("src")) {
+      const blank = document.createElement("iframe");
+      blank.id = "yt-iframe";
+      blank.className = "hidden";
+      blank.tabIndex = -1;
+      blank.title = "解説動画（YouTube）";
+      blank.referrerPolicy = "strict-origin-when-cross-origin";
+      blank.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      blank.allowFullscreen = true;
+      ifr.replaceWith(blank);
+    } else {
+      ifr.classList.add("hidden");
+    }
+  }
   function selectVideo(code, idx) {
     const res = window.__currentRes;
-    if (!res || res.code !== code) return;
-    renderVideoList(res, idx);
+    if (!res || res.code !== code || !res.videos[idx]) return;
+    const v = res.videos[idx];
     const cards = document.querySelectorAll("#video-list .video-card");
-    if (cards[idx]) cards[idx].focus({ preventScroll: true });
+    cards.forEach((c, i) => {
+      c.classList.toggle("active", i === idx);
+      c.setAttribute("aria-pressed", String(i === idx));
+    });
+    const facade = document.getElementById("yt-facade");
+    const ifr = document.getElementById("yt-iframe");
+    const alreadyPlayingSame = ifr && !ifr.classList.contains("hidden") && facade.dataset.videoId === v.id;
+    facade.dataset.videoId = v.id;
+    facade.dataset.videoTitle = v.title;
+    facade.setAttribute("aria-label", `${v.title}（${v.duration}）を再生する`);
+    const ytThumb = document.getElementById("yt-thumb");
+    if (ytThumb) {
+      ytThumb.onerror = () => { ytThumb.onerror = null; ytThumb.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; };
+      ytThumb.src = idx === 0 ? heroSrc(res) : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    }
+    if (!alreadyPlayingSame) playVideo();
+    const pane = document.getElementById("pane-video");
+    if (pane) {
+      const topbar = document.querySelector(".topbar");
+      const headerH = topbar ? topbar.getBoundingClientRect().height : 64;
+      const targetY = Math.max(0, window.scrollY + pane.getBoundingClientRect().top - headerH - 12);
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
+    }
+    const activeIfr = document.getElementById("yt-iframe");
+    if (activeIfr && !activeIfr.classList.contains("hidden")) activeIfr.focus({ preventScroll: true });
   }
   function playVideo() {
     const facade = document.getElementById("yt-facade");
     const vid = facade.dataset.videoId;
     if (!vid) return;
     const ifr = document.getElementById("yt-iframe");
-    ifr.title = "解説動画（YouTube）";
-    ifr.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0&enablejsapi=1&autoplay=1`;
-    ifr.classList.remove("hidden");
+    if (!ifr) return;
+    const nextIfr = document.createElement("iframe");
+    nextIfr.id = "yt-iframe";
+    nextIfr.tabIndex = -1;
+    nextIfr.title = facade.dataset.videoTitle ? `${facade.dataset.videoTitle}（YouTube）` : "解説動画（YouTube）";
+    nextIfr.referrerPolicy = "strict-origin-when-cross-origin";
+    nextIfr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    nextIfr.allowFullscreen = true;
+    nextIfr.src = `https://www.youtube-nocookie.com/embed/${vid}?rel=0&enablejsapi=1&autoplay=1`;
+    ifr.replaceWith(nextIfr);
     facade.classList.add("hidden");
+    nextIfr.focus({ preventScroll: true });
   }
 
   function switchVisualTab(mode) {
@@ -3313,10 +3672,16 @@ let lastStyleName = "";
       if (tab) { tab.setAttribute("aria-selected", String(mode === m)); tab.tabIndex = mode === m ? 0 : -1; tab.classList.toggle("active", mode === m); }
       if (pane) pane.classList.toggle("hidden", mode !== m);
     });
+    const stage = document.querySelector(".visual-stage");
+    const alreadyRecipe = stage && stage.classList.contains("is-recipe");
+    if (stage) stage.classList.toggle("is-recipe", mode === "recipe");
     document.getElementById("video-hero-caption").classList.toggle("hidden", mode !== "video");
+    if (mode === "recipe" && !alreadyRecipe && typeof window.__animateRecipeIn === "function") {
+      window.__animateRecipeIn();
+    }
     if (mode !== "video") {
       const f = document.getElementById("yt-iframe");
-      if (f && f.contentWindow) {
+      if (f && f.contentWindow && f.getAttribute("src")) {
         try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "https://www.youtube-nocookie.com"); } catch (e) {}
       }
     }
@@ -3383,10 +3748,10 @@ let lastStyleName = "";
 
   function backToDiagnosis() {
     if (!lastDiagnosisAnswers) return;
+    window.scrollTo(0, 0);
     Object.keys(answers).forEach(k => delete answers[k]);
     Object.assign(answers, JSON.parse(JSON.stringify(lastDiagnosisAnswers)));
     determineAndShowResult();
-    window.scrollTo(0, 0);
   }
 
   function fallbackCopy(text) {
@@ -3417,6 +3782,7 @@ let lastStyleName = "";
   }
 
   function restartQuiz() {
+    cancelTempCountUp();
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
     stepTransitioning = false;
     currentStep = 0;
@@ -3424,8 +3790,7 @@ let lastStyleName = "";
     lastDiagnosisAnswers = null;
     document.querySelectorAll("details.minimal-acc").forEach(dEl => dEl.removeAttribute("open"));
     try { sessionStorage.removeItem("hs_hash"); } catch (e) {}
-    const ifrR = document.getElementById("yt-iframe");
-    if (ifrR) { ifrR.src = "about:blank"; ifrR.classList.add("hidden"); }
+    stopVideo();
     const facR = document.getElementById("yt-facade");
     if (facR) facR.classList.remove("hidden");
     try { history.replaceState({ hs: "quiz", step: 0 }, "", location.pathname + location.search); } catch (e) {}
@@ -3438,7 +3803,7 @@ let lastStyleName = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // 全5スタイル図鑑モーダルの描画と開閉
+  // 全7スタイル図鑑モーダルの描画と開閉
   document.querySelectorAll("button:not([type])").forEach(b => b.setAttribute("type", "button"));
   document.querySelector(".visual-tabs").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -3496,7 +3861,7 @@ let lastStyleName = "";
             <div class="cat-card-body">
               <span class="cat-code mono">${s.code} / ${s.diff}</span>
               <div class="cat-name">${s.name}</div>
-              <p class="cat-iron">基本ポイント：${s.ironTitle}／動画${s.videos.length}本</p>
+              <p class="cat-iron">${s.finish}／実演動画 ${s.videos.length}本</p>
               <button type="button" class="cat-select-btn" onclick="openStylePage('${key}');" >
                 <span>このスタイルを見る</span>
                 <span class="circle-arrow circle-arrow--xs" aria-hidden="true">
@@ -3518,6 +3883,7 @@ let lastStyleName = "";
   }
 
   function goHome() {
+    cancelTempCountUp();
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
     stepTransitioning = false;
     const modal = document.getElementById("catalog-modal");
@@ -3527,8 +3893,7 @@ let lastStyleName = "";
     lastDiagnosisAnswers = null;
     document.querySelectorAll("details.minimal-acc").forEach(dEl => dEl.removeAttribute("open"));
     try { sessionStorage.removeItem("hs_hash"); } catch (e) {}
-    const ifrH = document.getElementById("yt-iframe");
-    if (ifrH) { ifrH.src = "about:blank"; ifrH.classList.add("hidden"); }
+    stopVideo();
     const facH = document.getElementById("yt-facade");
     if (facH) facH.classList.remove("hidden");
     try { history.replaceState({ hs: "start" }, "", location.pathname + location.search); } catch (e) {}
@@ -3618,10 +3983,10 @@ let lastStyleName = "";
           if (navStyleReturn === "diagnosis" && lastDiagnosisAnswers) backToDiagnosis();
           else goHome();
         } else if (lastDiagnosisAnswers) {
+          cancelTempCountUp();
           resultEl.classList.add("hidden");
           document.getElementById("quiz-screen").classList.remove("hidden");
-          const ifr = document.getElementById("yt-iframe");
-          if (ifr) { ifr.src = "about:blank"; ifr.classList.add("hidden"); }
+          stopVideo();
           const fac = document.getElementById("yt-facade");
           if (fac) fac.classList.remove("hidden");
           renderQuestion();
@@ -3667,192 +4032,187 @@ let lastStyleName = "";
     renderQuestion();
   })();
 </script>
-
-
-
-<style>
-/* MOCK v2 - kinetic redesign layer */
-.start-title{font-size:clamp(36px,11vw,56px)!important;letter-spacing:.02em;line-height:1.05;white-space:nowrap}
-.start-title .ch{display:inline-block;transform-origin:50% 100%;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.start-cta{position:relative;overflow:visible!important}
-.start-cta::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:1px solid rgba(198,161,91,.55);animation:ctaRing 2.2s ease-out infinite;pointer-events:none}
-@keyframes ctaRing{0%{transform:scale(.98);opacity:.9}100%{transform:scale(1.12);opacity:0}}
-.opt{transform-style:preserve-3d;will-change:transform}
-.q-heading .ch{display:inline-block}
-.res-hero{overflow:hidden}
-#mock-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
- radial-gradient(60% 45% at 80% 0%,rgba(142,166,204,.20),transparent 60%),
- radial-gradient(50% 40% at 10% 100%,rgba(198,161,91,.16),transparent 60%)}
-</style>
-<div id="mock-bg"></div>
+<div id="mock-bg" aria-hidden="true"><div class="mock-bg-quiz"></div><div class="mock-bg-quiz"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
 <script>
 /* MOCK v2 kinetic layer */
 (function(){
  var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!window.anime&&!REDUCED)return;
- if(REDUCED||!window.anime){window.anime=function(){};anime.stagger=function(){return 0};}
+ var NO_ANIM=REDUCED||!window.anime;
+ if(NO_ANIM){window.anime=function(){};anime.stagger=function(){return 0};anime.remove=function(){};}
+ else{
+   var initRs=document.getElementById('result-screen');
+   if(initRs&&!initRs.classList.contains('hidden')){
+     initRs.addEventListener('animationend',function(){document.documentElement.classList.add('has-kinetic');},{once:true});
+     setTimeout(function(){document.documentElement.classList.add('has-kinetic');},800);
+   }else{
+     document.documentElement.classList.add('has-kinetic');
+   }
+ }
  var E='cubicBezier(.16,1,.3,1)';
+ var mockBg=document.getElementById('mock-bg');
+ var quizLayers=mockBg?Array.from(mockBg.querySelectorAll('.mock-bg-quiz')):[];
+ var activeLayerIdx=-1;
+ var lastKt=0;
  function split(el){if(!el||el.dataset.split)return;el.dataset.split=1;
    el.innerHTML=[...el.textContent].map(c=>'<span class="ch">'+c+'</span>').join('');}
  function kineticTitle(){
+   var now=Date.now();if(now-lastKt<120)return;lastKt=now;
+   if(NO_ANIM)return;
    var t=document.querySelector('.start-title');split(t);
-   anime({targets:'.start-title .ch',translateY:[90,0],rotate:[10,0],opacity:[0,1],
-     duration:1000,delay:anime.stagger(70),easing:E});
-   anime({targets:'.start-stage img',translateY:function(el,i){return i%2?[-10,10]:[10,-10]},
-     rotate:function(el,i){return i%2?[-2,2]:[2,-2]},duration:2600,direction:'alternate',
-     loop:true,easing:'easeInOutSine',delay:anime.stagger(180)});
-   anime({targets:'#mock-bg',opacity:[.4,1],scale:[1.15,1],duration:2400,easing:E});
+   var chars=document.querySelectorAll('.start-title .ch');
+   anime.remove(chars);
+   anime({targets:chars,translateY:[90,0],rotate:[10,0],opacity:[0,1],
+     duration:1000,delay:anime.stagger(70),easing:E,
+     complete:function(){chars.forEach(function(c){c.style.transform='';c.style.opacity='';});}});
+   var cross=document.querySelector('.stage-cross');
+   if(cross&&!cross.dataset.locked){
+     cross.dataset.locked='1';
+     anime.remove(cross);
+     anime({targets:cross,translateX:['-50%','-50%'],translateY:['-50%','-50%'],
+       scale:[0.6,1],rotate:[-45,0],opacity:[0,1],duration:720,delay:160,easing:E,
+       complete:function(){cross.style.transform='';cross.style.opacity='';}});
+   }
+   if(mockBg){
+     anime.remove(mockBg);
+     anime({targets:mockBg,opacity:[.4,1],scale:[1.15,1],duration:2400,easing:E,
+       complete:function(){mockBg.style.transform='';mockBg.style.opacity='';}});
+   }
+ }
+ function setQuizSpectrum(qa,qb){
+   if(!mockBg||!quizLayers.length)return;
+   anime.remove(mockBg);mockBg.style.transform='';mockBg.style.opacity='';
+   var nextIdx=activeLayerIdx===0?1:0;
+   var nextLayer=quizLayers[nextIdx];
+   var prevLayer=activeLayerIdx>=0?quizLayers[activeLayerIdx]:null;
+   nextLayer.style.setProperty('--qa',qa);
+   nextLayer.style.setProperty('--qb',qb);
+   if(prevLayer&&prevLayer!==nextLayer)prevLayer.classList.remove('is-live');
+   nextLayer.classList.add('is-live');
+   mockBg.classList.add('quiz-active');
+   activeLayerIdx=nextIdx;
+ }
+ function syncQuizBgVisibility(){
+   var scr=document.getElementById('quiz-screen');
+   if(!scr||!mockBg)return;
+   if(scr.classList.contains('hidden'))mockBg.classList.remove('quiz-active');
  }
  function quizIn(){
    var scr=document.getElementById('quiz-screen');
+   if(!scr||scr.classList.contains('hidden'))return;
    var step=parseInt((document.getElementById('step-counter').textContent.match(/\d+/)||[1])[0],10);
-   var palettes=[[198,161,91],[142,166,204],[232,196,124],[110,140,200],[214,178,110],[160,180,220],[240,210,150]];
-   var pal=palettes[(step-1)%palettes.length];
-   scr.style.setProperty('--qa',pal.join(','));
-   scr.style.setProperty('--qb',palettes[step%palettes.length].join(','));
+   var palettes=[
+     [142,166,204], // Q1: SAIGEN メタリックブルー
+     [198,161, 91], // Q2: SAIGEN シャンパンゴールド
+     [124,149,184], // Q3: KANTAN ニュアンス由来スモーキーブルー
+     [136,172,162], // Q4: KANTAN ゆるたば／コンクリ由来セージスレート
+     [152,184,214], // Q5: KANTAN うるつや／さらつや由来ペールアイスブルー
+     [198,152,146], // Q6: KANTAN うるたば由来ダスティローズ
+     [232,196,124]  // Q7: SAIGEN プレシャスゴールド
+   ];
+   var qa=palettes[(step-1)%palettes.length].join(',');
+   var qb=palettes[step%palettes.length].join(',');
+   scr.style.setProperty('--qa',qa);
+   scr.style.setProperty('--qb',qb);
    scr.dataset.ghost='0'+step;
-   var h=document.querySelector('.q-heading');
-   if(!REDUCED){h.setAttribute('aria-label',h.textContent);
-   h.innerHTML=[...h.textContent].map(c=>'<span class="ch" aria-hidden="true">'+(c===' '?'&nbsp;':c)+'</span>').join('');}
-   anime({targets:'#quiz-screen .q-heading .ch',translateY:[46,0],rotate:[9,0],opacity:[0,1],
-     duration:620,delay:anime.stagger(24),easing:E});
+   setQuizSpectrum(qa,qb);
+   var h=document.querySelector('#quiz-screen .q-heading');
+   var list=document.getElementById('q-options');
    var cards=document.querySelectorAll('#quiz-screen .opt-card');
    cards.forEach(function(c,i){c.dataset.tilt=(i%2?0.95:-1.15);});
-   anime({targets:cards,opacity:[0,1],
-     translateX:function(el,i){return i%2?[90,0]:[-90,0]},
-     rotateX:[-52,0],
-     rotate:function(el){return [parseFloat(el.dataset.tilt)*3.2,parseFloat(el.dataset.tilt)]},
-     duration:640,delay:anime.stagger(80,{start:110}),easing:E,
-     complete:function(){cards.forEach(function(c){c.style.transform='';c.style.opacity='';});}});
-   anime({targets:'#segments > *',scaleX:[0,1],skewX:[-24,-24],duration:520,delay:anime.stagger(55),easing:E,complete:function(){document.querySelectorAll('#segments > *').forEach(function(x){x.style.transform='';});}});
-   var list=document.getElementById('q-options');list.classList.remove('answered');
-   cards.forEach(function(c){c.addEventListener('click',function(){if(window.anime&&anime.remove)anime.remove(cards);cards.forEach(function(x){x.style.opacity='';x.style.transform='';});list.classList.add('answered');},{once:true});});
+   if(list)list.classList.remove('answered');
+   if(!NO_ANIM){
+     if(h){
+       h.classList.remove('quiz-step-anim');
+       anime.remove(h);
+       anime({targets:h,clipPath:['inset(0 0 100% 0)','inset(0 0 0% 0)'],translateY:[18,0],opacity:[0,1],
+         duration:420,easing:E,
+         complete:function(){h.style.clipPath='';h.style.transform='';h.style.opacity='';}});
+     }
+     if(list)list.classList.remove('quiz-step-anim');
+     anime.remove(cards);
+     anime({targets:cards,opacity:[0,1],
+       translateX:function(el,i){return i%2?[90,0]:[-90,0]},
+       rotateX:[-52,0],
+       rotate:function(el){return [parseFloat(el.dataset.tilt)*3.2,parseFloat(el.dataset.tilt)]},
+       duration:640,delay:anime.stagger(80,{start:110}),easing:E,
+       complete:function(){cards.forEach(function(c){c.style.transform='';c.style.opacity='';});}});
+     var segs=document.querySelectorAll('#segments > *');
+     anime.remove(segs);
+     anime({targets:segs,scaleX:[0,1],skewX:[-24,-24],duration:520,delay:anime.stagger(55),easing:E,
+       complete:function(){segs.forEach(function(x){x.style.transform='';});}});
+   }
+   cards.forEach(function(c){c.addEventListener('click',function(){
+     anime.remove(cards);
+     cards.forEach(function(x){x.style.opacity='';x.style.transform='';});
+     if(list)list.classList.add('answered');
+   },{once:true});});
  }
+ var quizInQueued=false;
+ function scheduleQuizIn(){
+   if(quizInQueued)return;
+   quizInQueued=true;
+   Promise.resolve().then(function(){
+     quizInQueued=false;
+     quizIn();
+   });
+ }
+ var resultRunId=0;
  function resultIn(){
-   anime({targets:'#result-screen .res-hero',clipPath:['inset(0 0 100% 0)','inset(0 0 0% 0)'],
-     duration:1050,easing:E});
-   var img=document.querySelector('#result-screen .res-hero img');
-   if(img)anime({targets:img,scale:[1.25,1],duration:1600,easing:E});
-   anime({targets:'#result-screen .res-verdict, #result-screen .res-chips, #result-screen .res-tabs',
-     opacity:[0,1],translateY:[40,0],duration:800,delay:anime.stagger(130,{start:380}),easing:E});
-   setTimeout(function(){
-     anime({targets:'#result-screen .wax-card, #result-screen .spray-strip',opacity:[0,1],
-       translateX:[-46,0],rotate:[-1.5,0],duration:700,delay:anime.stagger(110),easing:E});
-   },650);
+   if(NO_ANIM)return;
+   document.documentElement.classList.add('has-kinetic');
+   var runId=++resultRunId;
+   var allHead=document.querySelectorAll('#result-screen .ed-eyebrow, #result-screen .style-en-sub, #result-screen .style-main-title');
+   var allBody=document.querySelectorAll('#result-screen .spec-grid, #result-screen .visual-stage, #result-screen .res-verdict, #result-screen .res-chips');
+   anime.remove(allHead);
+   anime.remove(allBody);
+   allHead.forEach(function(el){el.style.clipPath='';el.style.transform='';el.style.opacity='';});
+   allBody.forEach(function(el){el.style.transform='';el.style.opacity='';});
+   var bodyEls=Array.prototype.filter.call(allBody,function(el){return !el.classList.contains('hidden');});
+   anime({targets:allHead,clipPath:['inset(0 0 100% 0)','inset(0 0 0% 0)'],translateY:[18,0],opacity:[0,1],
+     duration:620,delay:anime.stagger(80),easing:E,
+     complete:function(){if(runId!==resultRunId)return;allHead.forEach(function(el){el.style.clipPath='';el.style.transform='';el.style.opacity='';});}});
+   anime({targets:bodyEls,opacity:[0,1],translateY:[20,0],
+     duration:560,delay:anime.stagger(100,{start:260}),easing:E,
+     complete:function(){if(runId!==resultRunId)return;bodyEls.forEach(function(el){el.style.transform='';el.style.opacity='';});}});
  }
- function onShow(id,fn){var el=document.getElementById(id);if(!el)return;
+ var recipeRunId=0;
+ function recipeIn(){
+   if(NO_ANIM)return;
+   var runId=++recipeRunId;
+   var items=document.querySelectorAll('#pane-recipe .pm-item, #pane-recipe .pm-cand');
+   if(!items.length)return;
+   anime.remove(items);
+   items.forEach(function(el){el.style.transform='';el.style.opacity='';});
+   anime({targets:items,opacity:[0,1],translateY:[14,0],
+     duration:380,delay:anime.stagger(65),easing:E,
+     complete:function(){if(runId!==recipeRunId)return;items.forEach(function(el){el.style.transform='';el.style.opacity='';});}});
+ }
+ window.__animateResultIn=resultIn;
+ window.__animateRecipeIn=recipeIn;
+ function onShow(id,fn,onHide){var el=document.getElementById(id);if(!el)return;
    var was=el.classList.contains('hidden');
    new MutationObserver(function(){var now=el.classList.contains('hidden');
-     if(was&&!now)setTimeout(fn,30);was=now;}).observe(el,{attributes:true,attributeFilter:['class']});}
+     if(was&&!now)fn();
+     else if(!was&&now&&onHide)onHide();
+     was=now;}).observe(el,{attributes:true,attributeFilter:['class']});}
  onShow('start-screen',kineticTitle);
- onShow('quiz-screen',quizIn);
- onShow('result-screen',resultIn);
+ onShow('quiz-screen',scheduleQuizIn,syncQuizBgVisibility);
  // quiz question changes within screen
  var qh=document.querySelector('.q-heading');
- if(qh){var qhObs=new MutationObserver(function(){
+ if(qh){new MutationObserver(function(){
    if(document.getElementById('quiz-screen').classList.contains('hidden'))return;
-   if(qh.querySelector('.ch'))return; // own split: ignore
-   quizIn();});
-   qhObs.observe(qh,{childList:true,characterData:true,subtree:true});}
- document.addEventListener('pointerdown',function(e){
-   var b=e.target.closest('button,.opt,a');if(!b||b.classList.contains('opt-card'))return;
-   anime({targets:b,scale:[1,.94],duration:100,easing:'easeOutQuad',
-     complete:function(){anime({targets:b,scale:1,duration:420,easing:'easeOutElastic(1,.45)'});}});
- },true);
+   scheduleQuizIn();}).observe(qh,{childList:true,characterData:true,subtree:true});}
  // intro done -> kinetic title
  var ss=document.getElementById('start-screen');
- if(ss)new MutationObserver(function(){if(ss.classList.contains('in'))kineticTitle();})
-   .observe(ss,{attributes:true,attributeFilter:['class']});
+ if(ss){
+   new MutationObserver(function(){if(ss.classList.contains('in')&&!ss.classList.contains('hidden'))kineticTitle();})
+     .observe(ss,{attributes:true,attributeFilter:['class']});
+   if(ss.classList.contains('in')&&!ss.classList.contains('hidden'))kineticTitle();
+ }
+ var qs=document.getElementById('quiz-screen');
+ if(qs&&!qs.classList.contains('hidden'))scheduleQuizIn();
 })();
 </script>
-
-<style>
-/* MOCK v3 - quiz overhaul: per-question stage, ghost numeral, tilted 3D cards */
-#quiz-screen{--qa:198,161,91;--qb:142,166,204;overflow:visible}
-#quiz-screen::before{content:attr(data-ghost);position:absolute;top:-38px;right:-14px;z-index:-1;
- font-family:var(--f-display);font-size:clamp(180px,52vw,260px);font-weight:200;line-height:1;
- color:transparent;-webkit-text-stroke:1.5px rgba(var(--qa),.34);pointer-events:none;
- transition:opacity .4s}
-#quiz-screen::after{content:"";position:absolute;inset:-70px -30vw;z-index:-2;pointer-events:none;
- background:
-  radial-gradient(55% 38% at 85% 4%,rgba(var(--qa),.30),transparent 62%),
-  radial-gradient(60% 45% at 0% 55%,rgba(var(--qb),.26),transparent 65%),
-  repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.028) 46px 47px);
- animation:quizAurora 7s ease-in-out infinite alternate}
-@keyframes quizAurora{from{transform:translateY(-14px) scale(1)}to{transform:translateY(16px) scale(1.06)}}
-#quiz-screen .quiz-meta{align-items:flex-end}
-#quiz-screen .q-num-tag{background:none;color:rgb(var(--qa));font-family:var(--f-display);
- font-size:52px;font-weight:200;letter-spacing:.02em;padding:0;line-height:.9}
-#quiz-screen .q-total{font-size:15px;padding-bottom:6px}
-#quiz-screen .q-category{writing-mode:vertical-rl;position:absolute;right:-6px;top:150px;
- font-size:10px;letter-spacing:.42em;color:rgba(var(--qb),.75)}
-#quiz-screen .step-segments{gap:6px;margin-top:16px}
-#quiz-screen .seg{height:6px;transform:skewX(-24deg);background:rgba(255,255,255,.12)}
-#quiz-screen .seg.done{background:rgba(var(--qa),.55);opacity:1}
-#quiz-screen .seg.active{background:rgb(var(--qa));opacity:1;box-shadow:0 0 14px rgba(var(--qa),.85);
- animation:segPulse 1s ease-in-out infinite alternate}
-@keyframes segPulse{from{filter:brightness(.85)}to{filter:brightness(1.35)}}
-#quiz-screen .quiz-body{padding-top:30px}
-#quiz-screen .q-heading{font-size:clamp(30px,8.6vw,40px);font-weight:300;line-height:1.42;
- letter-spacing:.03em;margin-bottom:30px;max-width:92%}
-#quiz-screen .q-heading .ch{display:inline-block;transform-origin:50% 110%}
-#quiz-screen .opt-list{gap:16px;perspective:900px}
-#quiz-screen .opt-card{border-radius:4px;border:1px solid rgba(var(--qb),.34);
- background:linear-gradient(120deg,rgba(var(--qb),.16),rgba(8,10,18,.92) 58%);
- box-shadow:0 18px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);
- will-change:transform,opacity}
-#quiz-screen .opt-list:not(.grid-2) .opt-card{min-height:92px;padding:18px 20px 18px 18px}
-#quiz-screen .opt-card:nth-child(odd){transform:rotate(-1.15deg);margin-right:14px}
-#quiz-screen .opt-card:nth-child(even){transform:rotate(.95deg);margin-left:14px}
-#quiz-screen .grid-2 .opt-card:nth-child(odd){margin-right:0}
-#quiz-screen .grid-2 .opt-card:nth-child(even){margin-left:0}
-#quiz-screen .opt-num{font-family:var(--f-display);font-size:30px!important;font-weight:200;
- color:rgba(var(--qa),.9)!important;border-right:none!important}
-#quiz-screen .opt-title{font-size:17px}
-#quiz-screen .opt-desc{font-size:12.5px}
-#quiz-screen .opt-card.selected{background:linear-gradient(115deg,#f3dfae,rgb(var(--qa)) 55%,#a97f3d);
- border-color:rgb(var(--qa));transform:rotate(0) scale(1.035)!important;
- box-shadow:0 22px 44px rgba(var(--qa),.38);z-index:3}
-#quiz-screen .opt-card.selected .opt-title{color:#191307}
-#quiz-screen .opt-card.selected .opt-desc{color:rgba(25,19,7,.72)}
-#quiz-screen .opt-card.selected .opt-num{color:#191307!important}
-#quiz-screen .opt-list.answered .opt-card:not(.selected){opacity:.34;filter:saturate(.4)}
-#quiz-screen .q-back-btn{margin-top:26px}
-@media (prefers-reduced-motion: reduce){
- #quiz-screen::after,#quiz-screen .seg.active{animation:none}
- #quiz-screen .opt-card{transform:none!important}
-}
-</style>
-
-<style>
-/* MOCK v3.1 - agy review fixes */
-#quiz-screen .q-num-tag{font-size:clamp(30px,9vw,44px)}
-#quiz-screen .quiz-step-group{align-items:baseline}
-#quiz-screen::before{-webkit-text-stroke:1.5px rgba(var(--qa),.20)}
-#quiz-screen::after{inset:-40px -12vw}
-#quiz-screen .opt-list:not(.grid-2) .opt-card{width:calc(100% - 14px);grid-template-columns:48px 1fr 28px}
-#quiz-screen .opt-list:not(.grid-2) .opt-num{padding-right:0}
-#quiz-screen .opt-card.selected{background:linear-gradient(115deg,#fbe7a6,#d7b062 55%,#b58f49)}
-#quiz-screen .opt-card.selected .opt-desc{color:#241c0a}
-#quiz-screen .opt-card::before{display:none}
-#quiz-screen .opt-card:not(.selected):hover{border-color:rgba(var(--qa),.8);box-shadow:0 20px 38px rgba(0,0,0,.55),0 0 0 1px rgba(var(--qa),.35)}
-@media (max-width:480px){
- #quiz-screen{margin-top:30px}
- #quiz-screen .q-category{writing-mode:horizontal-tb;position:static;letter-spacing:.22em}
- #quiz-screen .quiz-body{padding-top:20px}
- #quiz-screen .q-heading{font-size:clamp(26px,7.6vw,34px);margin-bottom:22px}
- #quiz-screen .opt-list:not(.grid-2) .opt-card{width:calc(100% - 8px);grid-template-columns:38px 1fr 26px;padding:15px 14px}
- #quiz-screen .opt-card:nth-child(odd){margin-right:8px}
- #quiz-screen .opt-card:nth-child(even){margin-left:8px}
- #quiz-screen .opt-num{font-size:24px!important}
- #quiz-screen .opt-card.selected{transform:rotate(0) scale(1.02)!important}
-}
-@media (prefers-reduced-motion: reduce){
- #quiz-screen .opt-card.selected{transform:none!important}
- #quiz-screen .opt-card{margin-left:0!important;margin-right:0!important}
- .start-cta::after{animation:none}
-}
-</style>
 </body>
 </html>
