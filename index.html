@@ -2541,7 +2541,7 @@
       <div class="visual-stage">
         <div class="visual-tabs" role="tablist">
           <button id="tab-video" class="v-tab active" role="tab" aria-selected="true" aria-controls="pane-video" onclick="switchVisualTab('video')"><span class="v-tab-no mono">01</span><span class="v-tab-label">動画で選ぶ</span></button>
-          <button id="tab-recipe" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-recipe" onclick="switchVisualTab('recipe')"><span class="v-tab-no mono">02</span><span class="v-tab-label">処方</span></button>
+          <button id="tab-recipe" class="v-tab" role="tab" aria-selected="false" aria-controls="pane-recipe" onclick="switchVisualTab('recipe')"><span class="v-tab-no mono">02</span><span class="v-tab-label">おすすめアイテム</span></button>
         </div>
 
         <p id="video-hero-caption" class="video-hero-caption"><strong>みかみ本人の動画で再現</strong>　写真・リストをタップで再生</p>
@@ -3410,7 +3410,7 @@ let tempCountRaf = null;
     const notesEl = document.getElementById("res-fit-notes");
     let notes = [];
     if (!personal) {
-      notes = ["図鑑表示（未診断）。温度・処方は診断で算出"];
+      notes = ["図鑑表示（未診断）。温度・おすすめアイテムは診断で算出"];
     } else {
       notes = (fitNotes || []).slice();
       if (tempInfo.capApplied) {
